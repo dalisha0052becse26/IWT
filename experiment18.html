@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EVERGREEN | Sustainable Living</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+rel="stylesheet">
+
+<style>
+
+body {
+    background-color: #F7F5ED;
+    color: #344638;
+    font-family: Georgia, serif;
+}
+
+.navbar {
+    background-color: #344F3B;
+}
+
+.navbar-brand {
+    color: #F7F5ED !important;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.nav-link {
+    color: #E7EBDD !important;
+}
+
+.nav-link:hover {
+    color: #C7D6B9 !important;
+}
+
+.hero {
+    background: linear-gradient(
+        rgba(30, 55, 37, 0.65),
+        rgba(30, 55, 37, 0.65)
+    ),
+    url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1600")
+    center/cover;
+
+    min-height: 420px;
+    color: white;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 60px);
+}
+
+.section-heading {
+    color: #344F3B;
+    font-weight: bold;
+}
+
+.custom-card {
+    background-color: white;
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px #DADFD2;
+    transition: transform 0.3s;
+}
+
+.custom-card:hover {
+    transform: translateY(-8px);
+}
+
+.custom-card img {
+    height: 220px;
+    object-fit: cover;
+}
+
+.custom-card .card-title {
+    color: #45654A;
+}
+
+.green-section {
+    background-color: #E4EBDD;
+}
+
+.feature-box {
+    background-color: white;
+    border-radius: 15px;
+    padding: 25px;
+    height: 100%;
+}
+
+.feature-box h4 {
+    color: #45654A;
+}
+
+.custom-btn {
+    background-color: #45654A;
+    color: white;
+    border: none;
+}
+
+.custom-btn:hover {
+    background-color: #263E2C;
+    color: white;
+}
+
+footer {
+    background-color: #263E2C;
+    color: white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="#">🌿 EVERGREEN</a>
+
+        <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navigation">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navigation">
+
+            <ul class="navbar-nav ms-auto gap-lg-3">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#home">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#ideas">Green Ideas</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#tips">Tips</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#contact">Contact</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- HERO SECTION -->
+
+<section class="hero d-flex align-items-center text-center"
+id="home">
+
+    <div class="container py-5">
+
+        <h1 class="fw-bold mb-3">
+            LIVE GREEN. LIVE BETTER.
+        </h1>
+
+        <p class="fs-5 mb-4">
+            Small lifestyle changes can create a healthier
+            planet and a brighter future.
+        </p>
+
+        <a href="#ideas"
+        class="btn custom-btn btn-lg rounded-pill px-4">
+            Explore More
+        </a>
+
+    </div>
+
+</section>
+
+
+<section class="container py-5" id="about">
+
+    <div class="row align-items-center g-4">
+
+        <div class="col-md-6">
+
+            <img
+            src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=900"
+            class="img-fluid rounded-4 shadow"
+            alt="Green natural landscape">
+
+        </div>
+
+        <div class="col-md-6">
+
+            <h2 class="section-heading mb-3">
+                A Greener Tomorrow Starts Today
+            </h2>
+
+            <p class="text-secondary">
+                Sustainable living means making choices
+                that reduce waste, conserve natural resources
+                and protect our environment.
+            </p>
+
+            <p class="text-secondary">
+                From reusable products to energy conservation,
+                every little action makes a difference.
+            </p>
+
+            <a href="https://www.unep.org/"
+            target="_blank"
+            class="btn custom-btn rounded-pill px-4">
+                Learn More
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GREEN IDEAS -->
+
+<section class="green-section py-5" id="ideas">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="section-heading">
+                Explore Green Ideas
+            </h2>
+
+            <p class="text-secondary">
+                Simple ways to make everyday life more sustainable.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card custom-card h-100">
+
+                    <img
+                    src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=700"
+                    class="card-img-top"
+                    alt="Indoor green plants">
+
+                    <div class="card-body p-4">
+
+                        <h4 class="card-title">
+                            Indoor Gardening
+                        </h4>
+
+                        <p class="card-text text-secondary">
+                            Add plants to your surroundings
+                            and create a refreshing green space.
+                        </p>
+
+                        <a href="https://www.rhs.org.uk/"
+                        target="_blank"
+                        class="text-success fw-bold text-decoration-none">
+                            Discover More →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+           
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card custom-card h-100">
+
+                    <img
+                    src="data:image/webp;base64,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"
+                    class="card-img-top"
+                    alt="Recycling and waste management">
+
+                    <div class="card-body p-4">
+
+                        <h4 class="card-title">
+                            Waste Management
+                        </h4>
+
+                        <p class="card-text text-secondary">
+                            Reduce unnecessary waste,
+                            reuse materials and recycle responsibly.
+                        </p>
+
+                        <a href="https://www.unep.org/"
+                        target="_blank"
+                        class="text-success fw-bold text-decoration-none">
+                            Discover More →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card custom-card h-100">
+
+                    <img
+                    src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=700"
+                    class="card-img-top"
+                    alt="Renewable energy wind turbines">
+
+                    <div class="card-body p-4">
+
+                        <h4 class="card-title">
+                            Clean Energy
+                        </h4>
+
+                        <p class="card-text text-secondary">
+                            Discover renewable energy
+                            and ways to save electricity.
+                        </p>
+
+                        <a href="https://www.iea.org/"
+                        target="_blank"
+                        class="text-success fw-bold text-decoration-none">
+                            Discover More →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="container py-5" id="tips">
+
+    <div class="text-center mb-5">
+
+        <h2 class="section-heading">
+            Make Every Day Greener
+        </h2>
+
+        <p class="text-secondary">
+            Three simple habits for a better tomorrow.
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="feature-box shadow-sm text-center">
+
+                <div class="fs-1 mb-3">💧</div>
+
+                <h4>Save Water</h4>
+
+                <p class="text-secondary">
+                    Avoid wasting water and use it responsibly.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="feature-box shadow-sm text-center">
+
+                <div class="fs-1 mb-3">🌱</div>
+
+                <h4>Plant More Trees</h4>
+
+                <p class="text-secondary">
+                    Support greenery and protect natural habitats.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="feature-box shadow-sm text-center">
+
+                <div class="fs-1 mb-3">♻️</div>
+
+                <h4>Reduce Plastic</h4>
+
+                <p class="text-secondary">
+                    Choose reusable bags and bottles.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="green-section py-5 text-center">
+
+    <div class="container">
+
+        <h2 class="section-heading mb-3">
+            Be Part of the Change 🌍
+        </h2>
+
+        <p class="text-secondary mb-4">
+            Start with one small step today.
+        </p>
+
+        <a href="https://www.un.org/en/actnow"
+        target="_blank"
+        class="btn custom-btn btn-lg rounded-pill px-4">
+            Take Action
+        </a>
+
+    </div>
+
+</section>
+
+
+<section class="container py-5 text-center"
+id="contact">
+
+    <h2 class="section-heading mb-3">
+        Stay Connected
+    </h2>
+
+    <p class="text-secondary">
+        Learn, share and inspire others to live sustainably.
+    </p>
+
+    <p>
+        Email: hello@evergreen.example
+    </p>
+
+    <a href="https://www.instagram.com/"
+    target="_blank"
+    class="text-success text-decoration-none fw-bold">
+        Follow Us on Instagram
+    </a>
+
+</section>
+
+
+<footer class="text-center py-4">
+
+    <h3>🌿 EVERGREEN</h3>
+
+    <p class="mb-1">
+        Small Steps. Big Changes.
+    </p>
+
+    <p class="mb-0">
+        © 2026 EVERGREEN. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+</body>
+</html>

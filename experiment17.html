@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LUMIÈRE | Travel Beyond Ordinary</title>
+
+<style>
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #F7F4EC;
+    color: #414A3D;
+    line-height: 1.6;
+}
+ 
+header {
+    padding: 22px 7%;
+    background: #F7F4EC;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    color: #596B50;
+    letter-spacing: 3px;
+}
+
+header p {
+    color: #8B755D;
+}
+
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    padding: 16px;
+    background: #E9E6DA;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #596B50;
+    font-weight: bold;
+    transition: color 0.3s, transform 0.3s;
+}
+
+nav a:hover {
+    color: #B77B59;
+    transform: translateY(-4px);
+}
+
+
+.hero {
+    min-height: 470px;
+    padding: 100px 8%;
+    text-align: center;
+    background:
+    linear-gradient(#26332955, #26332955),
+    url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1600")
+    center/cover;
+
+    color: white;
+    animation: fadeIn 1.5s ease;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    animation: slideDown 1s ease;
+}
+
+.hero p {
+    font-size: 19px;
+    margin: 15px auto;
+    max-width: 650px;
+}
+
+.hero button {
+    padding: 14px 32px;
+    border: none;
+    border-radius: 30px;
+    background: #E9DCC7;
+    color: #414A3D;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.hero button:hover {
+    background: white;
+    transform: scale(1.12);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    color: #596B50;
+    margin: 55px 0 30px;
+}
+
+
+.destinations {
+    width: 90%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px #DCD6C9;
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 15px 25px #C8C0B1;
+}
+
+.card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    transition: transform 0.6s;
+}
+
+.card:hover img {
+    transform: scale(1.12);
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card h3 {
+    color: #596B50;
+    font-size: 22px;
+}
+
+.card p {
+    margin-top: 8px;
+}
+
+.card a {
+    display: inline-block;
+    color: #B77B59;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 12px;
+    transition: transform 0.3s;
+}
+
+.card a:hover {
+    transform: translateX(8px);
+}
+
+
+.quote {
+    background: #E5E8DD;
+    margin: 60px auto;
+    padding: 45px 20px;
+    width: 90%;
+    text-align: center;
+    border-radius: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.quote h2 {
+    color: #596B50;
+    font-size: 28px;
+}
+
+.quote p {
+    margin-top: 12px;
+    font-style: italic;
+}
+
+
+.tips {
+    width: 90%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.tip {
+    background: #EDE6D9;
+    padding: 25px;
+    text-align: center;
+    border-radius: 15px;
+    transition: transform 0.4s;
+}
+
+.tip:hover {
+    transform: rotate(2deg) scale(1.04);
+}
+
+.tip h3 {
+    color: #596B50;
+}
+
+
+.gallery {
+    width: 90%;
+    margin: 35px auto 60px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: transform 0.5s, filter 0.5s;
+}
+
+.gallery img:hover {
+    transform: rotate(-2deg) scale(1.06);
+    filter: brightness(1.1);
+}
+
+.contact {
+    background: #DDE3D6;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.contact h2 {
+    color: #596B50;
+}
+
+
+footer {
+    background: #414A3D;
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-45px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<header id="home">
+
+    <div class="logo">LUMIÈRE ✈</div>
+
+    <p>COLLECT MOMENTS, NOT THINGS.</p>
+
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#destinations">Destinations</a>
+    <a href="#tips">Travel Tips</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+
+<section class="hero">
+
+    <h1>THE WORLD IS WAITING.</h1>
+
+    <p>
+        Discover beautiful places, explore different cultures
+        and create memories that last forever.
+    </p>
+
+    <button onclick="document.getElementById('destinations').scrollIntoView()">
+        Explore Destinations
+    </button>
+
+</section>
+
+
+<h2 class="section-title" id="destinations">
+    Places Worth Exploring
+</h2>
+
+<section class="destinations">
+
+    <article class="card">
+
+        <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=700"
+             alt="Santorini Greece">
+
+        <div class="card-content">
+            <h3>Greece 🇬🇷</h3>
+            <p>
+                White architecture, blue oceans
+                and beautiful sunsets.
+            </p>
+            <a href="https://www.visitgreece.gr/" target="_blank">
+                Discover Greece →
+            </a>
+        </div>
+
+    </article>
+
+    <article class="card">
+
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=700"
+             alt="Swiss mountains">
+
+        <div class="card-content">
+            <h3>Switzerland 🇨🇭</h3>
+            <p>
+                Snowy mountains, peaceful lakes
+                and breathtaking scenery.
+            </p>
+            <a href="https://www.myswitzerland.com/" target="_blank">
+                Discover Switzerland →
+            </a>
+        </div>
+
+    </article>
+
+    <article class="card">
+
+        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=700"
+             alt="Bali Indonesia">
+
+        <div class="card-content">
+            <h3>Bali 🇮🇩</h3>
+            <p>
+                Tropical beaches, green landscapes
+                and beautiful temples.
+            </p>
+            <a href="https://www.indonesia.travel/" target="_blank">
+                Discover Bali →
+            </a>
+        </div>
+
+    </article>
+
+</section>
+
+<section class="quote">
+
+    <h2>✧ Take the Scenic Route ✧</h2>
+
+    <p>
+        "Sometimes the most beautiful moments
+        happen when you take the road less travelled."
+    </p>
+
+</section>
+
+<h2 class="section-title" id="tips">
+    Little Things, Big Adventures
+</h2>
+
+<section class="tips">
+
+    <div class="tip">
+        <h3>🎒 Pack Smart</h3>
+        <p>Carry essentials and keep your luggage organised.</p>
+    </div>
+
+    <div class="tip">
+        <h3>📸 Capture Memories</h3>
+        <p>Save your favourite moments and travel memories.</p>
+    </div>
+
+    <div class="tip">
+        <h3>🌍 Explore Culture</h3>
+        <p>Discover local food, traditions and beautiful places.</p>
+    </div>
+
+</section>
+
+
+<h2 class="section-title" id="gallery">
+    A Little Travel Inspiration
+</h2>
+
+<section class="gallery">
+
+    <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700"
+         alt="Mountain lake">
+
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700"
+         alt="Beautiful landscape">
+
+    <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700"
+         alt="Sunrise landscape">
+
+</section>
+
+
+<section class="contact" id="contact">
+
+    <h2>LET'S EXPLORE THE WORLD ✈</h2>
+
+    <p>Email: hello@lumiere.travel.com</p>
+
+    <p>Instagram: @lumiere.travel</p>
+
+    <p>Every journey begins with a dream.</p>
+
+</section>
+
+
+<footer>
+
+    <h2>LUMIÈRE</h2>
+
+    <p>Travel Beyond Ordinary.</p>
+
+    <p>© 2026 LUMIÈRE. All Rights Reserved.</p>
+
+</footer>
+
+</body>
+</html>

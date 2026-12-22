@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>The Winsome Diary</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            background-color: #fff8fb;
+            color: #594653;
+            line-height: 1.7;
+        }
+
+        header {
+            background-color: #f8dce9;
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        header h1 {
+            font-size: 5vw;
+            color: #a64d79;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #79566a;
+        }
+
+        .tagline {
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding: 1rem;
+
+            background-color: #efd3e4;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #824866;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            color: #c45b91;
+        }
+
+        .hero {
+            width: 90%;
+            margin: 2rem auto;
+            padding: 3rem 2rem;
+            text-align: center;
+
+            background-color: #fceaf2;
+            border-radius: 1.5rem;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            color: #a64d79;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            font-size: 1.1rem;
+        }
+
+        .hero a {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.8rem 1.8rem;
+
+            background-color: #bd7198;
+            color: white;
+            text-decoration: none;
+            border-radius: 2rem;
+        }
+
+        .hero a:hover {
+            background-color: #995579;
+        }
+        .section-heading {
+            text-align: center;
+            color: #a64d79;
+            font-size: 2rem;
+            margin: 2rem 0;
+        }
+
+        .blog-container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 2rem auto;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background-color: white;
+            border-radius: 1.2rem;
+            overflow: hidden;
+
+            box-shadow: 0 4px 15px
+                rgba(170, 100, 140, 0.12);
+
+            transition: transform 0.3s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .blog-card img {
+            width: 100%;
+            height: 14rem;
+            object-fit: cover;
+        }
+
+        .blog-content {
+            padding: 1.4rem;
+        }
+
+        .blog-content h3 {
+            color: #a64d79;
+            margin-bottom: 0.7rem;
+            font-size: 1.3rem;
+        }
+
+        .blog-content p {
+            font-size: 0.95rem;
+            color: #725e6b;
+        }
+
+        .blog-content a {
+            display: inline-block;
+            margin-top: 1rem;
+            color: #b45c88;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* ABOUT SECTION */
+
+        .about {
+            width: 90%;
+            margin: 3rem auto;
+            padding: 2.5rem;
+
+            background-color: #f4e8f5;
+            border-radius: 1.5rem;
+            text-align: center;
+        }
+
+        .about h2 {
+            color: #94629b;
+            margin-bottom: 1rem;
+        }
+
+
+        .quote {
+            text-align: center;
+            padding: 3rem 1rem;
+            background-color: #fceaf2;
+            margin-top: 2rem;
+        }
+
+        .quote h2 {
+            color: #a64d79;
+            margin-bottom: 1rem;
+        }
+
+        .quote p {
+            font-size: 1.3rem;
+            font-style: italic;
+        }
+
+
+
+        .newsletter {
+            width: 90%;
+            margin: 3rem auto;
+            padding: 2rem;
+
+            background-color: #f8dce9;
+            border-radius: 1.5rem;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            color: #a64d79;
+        }
+
+        .newsletter input {
+            width: 60%;
+            max-width: 350px;
+            padding: 0.8rem;
+            margin-top: 1rem;
+
+            border: 1px solid #d7a8c2;
+            border-radius: 2rem;
+        }
+
+        .newsletter button {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 2rem;
+
+            background-color: #ad648a;
+            color: white;
+            cursor: pointer;
+        }
+
+        footer {
+            background-color: #875c78;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer a {
+            color: #ffe2ef;
+            text-decoration: none;
+        }
+
+        @media screen and (max-width: 900px) {
+
+            header h1 {
+                font-size: 6vw;
+            }
+
+            .blog-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+        }
+
+
+        @media screen and (max-width: 600px) {
+
+            html {
+                font-size: 14px;
+            }
+
+            header h1 {
+                font-size: 8vw;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 0.7rem;
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+
+            .blog-container {
+                grid-template-columns: 1fr;
+                width: 88%;
+            }
+
+            .blog-card img {
+                height: 13rem;
+            }
+
+            .about {
+                padding: 1.5rem;
+            }
+
+            .newsletter input {
+                width: 100%;
+            }
+
+            .newsletter button {
+                width: 100%;
+                margin-top: 0.8rem;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header id="home">
+
+        <h1>♡ THE WINSOMES DIARY ♡</h1>
+
+        <p>A Little Corner of Creativity and Happiness</p>
+
+        <p class="tagline">
+            Collecting little moments, beautiful ideas and happy memories.
+        </p>
+
+    </header>
+
+    <nav>
+
+        <a href="#home">Home</a>
+        <a href="#explore">Explore</a>
+        <a href="#about">About</a>
+        <a href="#inspiration">Inspiration</a>
+        <a href="#contact">Contact</a>
+
+    </nav>
+
+
+    <section class="hero">
+
+        <h2>Welcome to My Happy Place! 🌷</h2>
+
+        <p>
+            Life is made of little beautiful moments.
+            Here you will find creative ideas, book recommendations,
+            journaling inspiration, travel memories and everything
+            that makes everyday life a little more special.
+        </p>
+
+        <a href="#explore">Explore the Blog ♡</a>
+
+    </section>
+
+
+    <h2 class="section-heading" id="explore">
+        ✨ Explore Our Little World ✨
+    </h2>
+
+    <main class="blog-container">
+
+
+        <article class="blog-card">
+
+            <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700"
+                 alt="Beautiful journal and notebook">
+
+            <div class="blog-content">
+
+                <h3>Journaling & Creativity</h3>
+
+                <p>
+                    Discover the joy of writing your thoughts,
+                    decorating journals, making to-do lists
+                    and collecting your favourite memories.
+                </p>
+
+                <a href="https://www.pinterest.com/"
+                   target="_blank">
+                    Find Journal Ideas →
+                </a>
+
+            </div>
+
+        </article>
+
+
+
+        <article class="blog-card">
+
+            <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=700"
+                 alt="Books and reading">
+
+            <div class="blog-content">
+
+                <h3>Books & Reading</h3>
+
+                <p>
+                    Explore interesting books, discover new authors
+                    and find your next favourite story.
+                    A perfect little escape into another world.
+                </p>
+
+                <a href="https://www.goodreads.com/"
+                   target="_blank">
+                    Discover Books →
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <article class="blog-card">
+
+            <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700"
+                 alt="Beautiful pink flowers">
+
+            <div class="blog-content">
+
+                <h3>Flowers & Nature</h3>
+
+                <p>
+                    Enjoy beautiful flowers, peaceful gardens,
+                    nature photography and the little wonders
+                    of the world around us.
+                </p>
+
+                <a href="https://www.nationalgeographic.com/"
+                   target="_blank">
+                    Explore Nature →
+                </a>
+
+            </div>
+
+        </article>
+
+        <article class="blog-card">
+
+            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700"
+                 alt="Beautiful travel destination">
+
+            <div class="blog-content">
+
+                <h3>Travel Diaries</h3>
+
+                <p>
+                    Discover beautiful destinations,
+                    dreamy landscapes, travel experiences
+                    and places worth remembering.
+                </p>
+
+                <a href="https://www.lonelyplanet.com/"
+                   target="_blank">
+                    Explore Places →
+                </a>
+
+            </div>
+
+        </article>
+
+        <article class="blog-card">
+
+            <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=700"
+                 alt="Cozy desk and workspace">
+
+            <div class="blog-content">
+
+                <h3>Study & Productivity</h3>
+
+                <p>
+                    Find study inspiration, creative planning ideas,
+                    useful learning resources and ways to organise
+                    your daily tasks.
+                </p>
+
+                <a href="https://www.notion.com/"
+                   target="_blank">
+                    Plan Your Day →
+                </a>
+
+            </div>
+
+        </article>
+
+
+
+        <article class="blog-card">
+
+            <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=700"
+                 alt="Art and painting supplies">
+
+            <div class="blog-content">
+
+                <h3>Art & Aesthetic Ideas</h3>
+
+                <p>
+                    Explore painting, handmade crafts,
+                    colour combinations, photography
+                    and creative inspiration.
+                </p>
+
+                <a href="https://www.canva.com/"
+                   target="_blank">
+                    Get Inspired →
+                </a>
+
+            </div>
+
+        </article>
+
+    </main>
+
+
+    <section class="about" id="about">
+
+        <h2>♡ A Little About This Blog ♡</h2>
+
+        <p>
+            The Pink Diary is a creative space made for people
+            who love books, flowers, art, travelling and
+            discovering beautiful things.
+
+            Our purpose is to celebrate creativity,
+            curiosity and the little joys of everyday life.
+        </p>
+
+        <p>
+            We believe that every day can become special
+            when we make time for the things we love.
+        </p>
+
+    </section>
+
+
+    <section class="quote" id="inspiration">
+
+        <h2>Daily Inspiration</h2>
+
+        <p>
+            "Bloom at your own pace. Every little step matters."
+        </p>
+
+        <p>🌸 ♡ 🌸</p>
+
+    </section>
+
+    <section class="newsletter" id="contact">
+
+        <h2>Join Our Little Community ♡</h2>
+
+        <p>
+            Get creative ideas and inspiration delivered
+            straight to your inbox!
+        </p>
+
+        <form action="#" method="get">
+
+            <input type="email"
+                   placeholder="Enter your email address"
+                   required>
+
+            <button type="submit">
+                Subscribe ♡
+            </button>
+
+        </form>
+
+    </section>
+
+    <footer>
+
+        <h2>THE PINK DIARY</h2>
+
+        <p>Made with love, creativity and a little sparkle.</p>
+
+        <p>
+            <a href="#home">Back to Top ↑</a>
+        </p>
+
+        <p>
+            © 2026 The Pink Diary. All Rights Reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>
