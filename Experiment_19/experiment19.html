@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>THE STYLE EDIT | Fashion Boutique</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f7f3e9;
+            font-family: 'Poppins', sans-serif;
+            color: #263d30;
+        }
+
+        h1, h2, h3, h4, .navbar-brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+        
+        .navbar {
+            background-color: #203b2e;
+        }
+
+        .navbar-brand {
+            color: #e8d9b8 !important;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .nav-link {
+            color: #f7f3e9 !important;
+        }
+
+        .nav-link:hover {
+            color: #c9a96e !important;
+        }
+
+       
+        .hero {
+            background-color: #e9e1d0;
+            padding: 65px 20px;
+        }
+
+        .hero h1 {
+            color: #203b2e;
+            font-size: 48px;
+        }
+
+        .hero p {
+            color: #654b3b;
+        }
+
+        .btn-custom {
+            background-color: #7b263a;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+        }
+
+        .btn-custom:hover {
+            background-color: #203b2e;
+            color: white;
+        }
+
+       
+        .section-title {
+            color: #203b2e;
+            font-weight: bold;
+        }
+
+
+        .category-card {
+            border: none;
+            background-color: white;
+        }
+
+        .category-card img {
+            height: 300px;
+            object-fit: cover;
+        }
+
+        
+        .product-card {
+            border: none;
+            background-color: #fffdf8;
+        }
+
+        .product-card img {
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .product-card:hover {
+            background-color: #eee7d9;
+        }
+
+        .price {
+            color: #7b263a;
+            font-weight: bold;
+        }
+
+      
+        .offer {
+            background-color: #203b2e;
+            color: #f7f3e9;
+            padding: 45px 20px;
+        }
+
+       
+        .about {
+            background-color: #e9e1d0;
+            padding: 40px;
+        }
+
+       
+        .newsletter {
+            background-color: #fffdf8;
+            padding: 40px 20px;
+        }
+
+       
+        footer {
+            background-color: #203b2e;
+            color: #f7f3e9;
+            padding: 30px;
+        }
+
+        footer a {
+            color: #e8d9b8;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+
+        <a class="navbar-brand" href="#">THE STYLE EDIT</a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainMenu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#home">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#categories">Collections</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#products">Shop</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#contact">Contact</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+
+<section class="hero text-center" id="home">
+
+    <div class="container">
+
+        <span class="badge text-bg-secondary mb-3">
+            THE AUTUMN COLLECTION 2026
+        </span>
+
+        <h1>Elegance Never Goes Out of Style.</h1>
+
+        <p class="lead mt-3">
+            Timeless fashion. Classic silhouettes.
+            A wardrobe that tells your story.
+        </p>
+
+        <a href="#products" class="btn btn-custom mt-3">
+            EXPLORE COLLECTION
+        </a>
+
+        <div class="mt-4">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200"
+                 class="img-fluid rounded"
+                 alt="Fashion collection editorial"
+                 style="max-height:400px; width:100%; object-fit:cover;">
+        </div>
+
+    </div>
+</section>
+
+
+
+<section class="container my-5" id="categories">
+
+    <h2 class="section-title text-center mb-4">
+        Discover Our Collections
+    </h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card category-card h-100">
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600"
+                     class="card-img-top"
+                     alt="Women's fashion">
+
+                <div class="card-body text-center">
+                    <h4>Women's Wear</h4>
+                    <p>Graceful outfits for every occasion.</p>
+                    <a href="#products" class="btn btn-custom">Explore</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card category-card h-100">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600"
+                     class="card-img-top"
+                     alt="Classic fashion">
+
+                <div class="card-body text-center">
+                    <h4>Classic Essentials</h4>
+                    <p>Timeless pieces for your wardrobe.</p>
+                    <a href="#products" class="btn btn-custom">Explore</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card category-card h-100">
+                <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600"
+                     class="card-img-top"
+                     alt="Fashion accessories">
+
+                <div class="card-body text-center">
+                    <h4>Accessories</h4>
+                    <p>Little details that complete your look.</p>
+                    <a href="#products" class="btn btn-custom">Explore</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+<section class="container my-5" id="products">
+
+    <h2 class="section-title text-center mb-2">
+        The Signature Edit
+    </h2>
+
+    <p class="text-center mb-4">
+        Handpicked pieces for timeless wardrobes.
+    </p>
+
+    <div class="row g-4">
+
+        <div class="col-6 col-md-3">
+            <div class="card product-card h-100">
+
+                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500"
+                     class="card-img-top"
+                     alt="Classic blazer">
+
+                <div class="card-body text-center">
+                    <span class="badge text-bg-danger">BESTSELLER</span>
+                    <h5 class="mt-2">Classic Blazer</h5>
+                    <p class="price">₹1,499</p>
+                    <button class="btn btn-custom btn-sm">View Product</button>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <div class="card product-card h-100">
+
+                <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500"
+                     class="card-img-top"
+                     alt="Leather handbag">
+
+                <div class="card-body text-center">
+                    <span class="badge text-bg-success">NEW ARRIVAL</span>
+                    <h5 class="mt-2">Leather Handbag</h5>
+                    <p class="price">₹1,999</p>
+                    <button class="btn btn-custom btn-sm">View Product</button>
+                </div>
+
+            </div>
+        </div>
+
+       
+        <div class="col-6 col-md-3">
+            <div class="card product-card h-100">
+
+                <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500"
+                     class="card-img-top"
+                     alt="Elegant shirt">
+
+                <div class="card-body text-center">
+                    <span class="badge text-bg-secondary">CLASSIC</span>
+                    <h5 class="mt-2">Linen Shirt</h5>
+                    <p class="price">₹899</p>
+                    <button class="btn btn-custom btn-sm">View Product</button>
+                </div>
+
+            </div>
+        </div>
+
+       
+        <div class="col-6 col-md-3">
+            <div class="card product-card h-100">
+
+                <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500"
+                     class="card-img-top"
+                     alt="Elegant footwear">
+
+                <div class="card-body text-center">
+                    <span class="badge text-bg-warning">LIMITED</span>
+                    <h5 class="mt-2">Classic Heels</h5>
+                    <p class="price">₹1,299</p>
+                    <button class="btn btn-custom btn-sm">View Product</button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<section class="offer text-center my-5">
+
+    <div class="container">
+
+        <span class="badge bg-warning text-dark">
+            SPECIAL OFFER
+        </span>
+
+        <h2 class="mt-3">A Little Luxury, A Little Less.</h2>
+
+        <h1 class="display-3 fw-bold">30% OFF</h1>
+
+        <p>On selected signature collections.</p>
+
+        <a href="#products" class="btn btn-light mt-2">
+            SHOP THE SALE
+        </a>
+
+    </div>
+</section>
+
+
+
+<section class="container my-5" id="about">
+
+    <div class="about rounded">
+
+        <div class="row align-items-center g-4">
+
+            <div class="col-md-6">
+
+                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700"
+                     class="img-fluid rounded"
+                     alt="Fashion clothing collection">
+
+            </div>
+
+            <div class="col-md-6">
+
+                <h2 class="section-title">Our Story</h2>
+
+                <p>
+                    THE STYLE EDIT is built around the idea that
+                    fashion should be timeless, comfortable and
+                    personal.
+                </p>
+
+                <p>
+                    We bring together classic designs, elegant
+                    details and everyday essentials to help you
+                    express your individuality.
+                </p>
+
+                <a href="#contact" class="btn btn-custom">
+                    KNOW MORE
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<footer class="text-center mt-4">
+
+    <h3>THE STYLE EDIT</h3>
+
+    <p>Your Style. Your Story.</p>
+
+    <div class="mb-3">
+        <a href="#home" class="mx-2">Home</a>
+        <a href="#categories" class="mx-2">Collections</a>
+        <a href="#about" class="mx-2">About</a>
+        <a href="#contact" class="mx-2">Contact</a>
+    </div>
+
+    <hr>
+
+    <p class="mb-0">
+        © 2026 THE STYLE EDIT | All Rights Reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1456 @@
+:root {
+  --cream: #f2eadb;
+  --sand: #e4d5bd;
+  --ink: #30271e;
+  --rust: #a54f34;
+  --clay: #bd7951;
+  --olive: #555741;
+  --gold: #ca9f61;
+  --muted: #766a59;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'DM Sans', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 14px/1.75 var(--sans);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.header {
+  height: 82px;
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+  color: #f5ead6;
+  border-bottom: 1px solid #fff2;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .19em;
+  line-height: 1;
+}
+
+.brand small {
+  display: block;
+  font-size: 7px;
+  color: #d0bc9e;
+  letter-spacing: .2em;
+  margin-top: 6px;
+}
+
+.seal {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #d5b577;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 21px var(--serif);
+  color: #e1c38c;
+}
+
+.header nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(13px, 2vw, 29px);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.header nav a {
+  transition: color .25s;
+}
+
+.header nav a:hover,
+.header nav .current {
+  color: #e8bf7b;
+}
+
+.nav-cta {
+  border: 1px solid #d0b985;
+  padding: 9px 14px;
+}
+
+.nav-cta b {
+  padding-left: 6px;
+}
+
+.hero {
+  height: min(900px, 100svh);
+  min-height: 620px;
+  position: relative;
+  color: #fff;
+  background: #51402d;
+  overflow: hidden;
+}
+
+.hero-photo,
+.page-hero .hero-photo {
+  position: absolute;
+  inset: 0;
+  background: url('https://cdn.audleytravel.com/1600/1142/60/16004483-exterior-chanoud-garh.jpg') center 49%/cover;
+  animation: hero-arrive 2s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.hero-photo:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #211d17bd, #281f175c 52%, #2018101c), linear-gradient(0deg, #211d1780, transparent 40%);
+}
+
+.hero-copy {
+  position: absolute;
+  z-index: 1;
+  left: 12%;
+  top: 47%;
+  transform: translateY(-38%);
+  animation: copy-arrive 1.2s .25s both;
+}
+
+.kicker,
+.eyebrow {
+  font-size: 9px;
+  letter-spacing: .2em;
+  font-weight: 600;
+  color: var(--rust);
+  margin: 0 0 18px;
+}
+
+.hero .kicker,
+.page-title .kicker {
+  color: #e9d5b3;
+}
+
+.hero .kicker:before {
+  content: '✳';
+  color: #dcb66e;
+  margin-right: 9px;
+}
+
+.hero h1,
+.page-title h1 {
+  font: 500 clamp(55px, 8.7vw, 108px)/.98 var(--serif);
+  letter-spacing: -.05em;
+  margin: 0;
+}
+
+.hero h1 em,
+.page-title h1 em {
+  font-weight: 400;
+  color: #d8ad6c;
+}
+
+.hero-copy > p:not(.kicker) {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #f0e6d7;
+  margin: 22px 0;
+}
+
+.seal-link {
+  width: 91px;
+  height: 91px;
+  border: 1px solid #e1c48e;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: 7px;
+  letter-spacing: .17em;
+  line-height: 1.5;
+  transition: background .3s, color .3s, transform .3s;
+}
+
+.seal-link span {
+  font-size: 15px;
+}
+
+.seal-link:hover {
+  background: #e0bd7c;
+  color: var(--ink);
+  transform: rotate(-8deg);
+}
+
+.sun-disc {
+  position: absolute;
+  right: 13%;
+  top: 24%;
+  color: #e1ba75;
+  font-size: 60px;
+  opacity: .8;
+  animation: turn 55s linear infinite;
+}
+
+.coords,
+.scroll {
+  position: absolute;
+  z-index: 1;
+  bottom: 23px;
+  color: #e9ddc7;
+  font-size: 7px;
+  letter-spacing: .17em;
+}
+
+.coords {
+  left: 6%;
+}
+
+.scroll {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.section {
+  padding: 106px 10%;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: .45fr .9fr 1.2fr;
+  gap: 5vw;
+  align-items: center;
+}
+
+.intro-stamp {
+  font: 42px var(--serif);
+  color: var(--rust);
+  align-self: start;
+  padding-top: 15px;
+  animation: turn 60s linear infinite;
+}
+
+.intro-stamp small {
+  display: block;
+  font: 7px/1.6 var(--sans);
+  letter-spacing: .2em;
+  color: var(--ink);
+  margin-top: 9px;
+}
+
+.intro-copy h2,
+.section-title h2,
+.days-copy h2,
+.food-copy h2,
+.closing h2,
+.page-intro h2,
+.suite-detail-copy h2,
+.contact h2,
+.activity-detail h2,
+.dining-story h2,
+.chai h2 {
+  font: 500 clamp(39px, 5vw, 62px)/1.1 var(--serif);
+  letter-spacing: -.04em;
+  margin: 0 0 19px;
+}
+
+.intro-copy h2 em,
+.section-title h2 em,
+.days-copy h2 em,
+.food-copy h2 em,
+.closing h2 em,
+.page-intro h2 em,
+.suite-detail-copy h2 em,
+.contact h2 em,
+.activity-detail h2 em,
+.dining-story h2 em,
+.chai h2 em {
+  color: var(--rust);
+  font-weight: 400;
+}
+
+.intro-copy > p:not(.eyebrow),
+.days-copy > p:not(.eyebrow),
+.food-copy > p:not(.eyebrow),
+.suite-detail-copy > p,
+.activity-detail > div > p,
+.dining-story > div > p,
+.contact > div > p,
+.chai > div > p {
+  font-size: 11px;
+  line-height: 2;
+  color: var(--muted);
+  max-width: 370px;
+}
+
+.link {
+  display: inline-block;
+  border-bottom: 1px solid #b7a387;
+  padding-bottom: 6px;
+  margin-top: 12px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.link span {
+  padding-left: 9px;
+}
+
+.link:hover {
+  color: var(--rust);
+}
+
+.intro-photo {
+  height: 380px;
+  position: relative;
+  margin: 0;
+}
+
+.intro-photo img {
+  filter: saturate(.78);
+}
+
+.intro-photo figcaption {
+  position: absolute;
+  bottom: -23px;
+  right: 0;
+  color: var(--muted);
+  font-size: 8px;
+}
+
+.ribbon {
+  overflow: hidden;
+  background: var(--olive);
+  color: #f2e6d0;
+  font: 11px var(--serif);
+  letter-spacing: .13em;
+  white-space: nowrap;
+  padding: 12px 0;
+}
+
+.ribbon div {
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.rooms {
+  background: var(--sand);
+  padding-top: 98px;
+  padding-bottom: 111px;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 30px;
+}
+
+.section-title h2 {
+  margin: 0;
+}
+
+.section-title .link {
+  margin-bottom: 7px;
+}
+
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.room-image {
+  height: 350px;
+  position: relative;
+  overflow: hidden;
+  background: #d4c2a5;
+}
+
+.room-image img {
+  filter: saturate(.78);
+  transition: transform .7s;
+}
+
+.room:hover img {
+  transform: scale(1.045);
+}
+
+.room-image > span {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  color: #fff;
+  font: 12px var(--serif);
+}
+
+.room-image > b {
+  position: absolute;
+  right: 13px;
+  bottom: 13px;
+  background: var(--cream);
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 400;
+  transition: transform .3s;
+}
+
+.room:hover .room-image > b {
+  transform: rotate(45deg);
+}
+
+.room > small {
+  display: block;
+  font-size: 7px;
+  letter-spacing: .16em;
+  color: var(--rust);
+  margin-top: 14px;
+}
+
+.room h3 {
+  font: 500 23px var(--serif);
+  margin: 2px 0;
+}
+
+.quote {
+  height: 470px;
+  position: relative;
+  color: #fff;
+  overflow: hidden;
+}
+
+.quote > img {
+  position: absolute;
+  inset: 0;
+  filter: saturate(.72);
+}
+
+.quote:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #201a14a1;
+}
+
+.quote > div {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.quote > div > span {
+  font-size: 40px;
+  color: #d6ae6a;
+  animation: turn 45s linear infinite;
+}
+
+.quote p {
+  font: clamp(28px, 4vw, 45px)/1.35 var(--serif);
+  margin: 21px 0;
+}
+
+.quote p em {
+  color: #dcb777;
+}
+
+.quote small {
+  font-size: 7px;
+  letter-spacing: .2em;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 11%;
+  align-items: center;
+}
+
+.days-copy {
+  max-width: 345px;
+}
+
+.days-copy h2 {
+  font-size: clamp(43px, 5.2vw, 62px);
+}
+
+.day-list {
+  border-top: 1px solid #c7b99f;
+}
+
+.day-list a {
+  height: 70px;
+  border-bottom: 1px solid #c7b99f;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  transition: padding .25s, color .25s;
+}
+
+.day-list a:hover {
+  padding-left: 10px;
+  color: var(--rust);
+}
+
+.day-list small {
+  font: 12px var(--serif);
+  color: var(--rust);
+}
+
+.day-list span {
+  font: 500 clamp(16px, 2vw, 22px) var(--serif);
+}
+
+.day-list b {
+  margin-left: auto;
+  font-weight: 400;
+}
+
+.food {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  background: #e4d4bb;
+}
+
+.food-photo {
+  height: 590px;
+  overflow: hidden;
+}
+
+.food-photo img {
+  filter: saturate(.78);
+}
+
+.food-copy {
+  padding: 11% 13%;
+  align-self: center;
+}
+
+.food-copy h2 {
+  font-size: clamp(41px, 5.4vw, 65px);
+}
+
+.closing {
+  position: relative;
+  text-align: center;
+  background: #2a261f;
+  color: var(--cream);
+  padding: 78px 15px 82px;
+  overflow: hidden;
+}
+
+.closing > span {
+  display: block;
+  font-size: 37px;
+  color: #d0a45f;
+  animation: turn 50s linear infinite;
+}
+
+.closing .eyebrow {
+  color: #d4ad70;
+  margin: 8px 0 10px;
+}
+
+.closing h2 {
+  font-size: clamp(47px, 6.5vw, 73px);
+  margin-bottom: 24px;
+}
+
+.closing h2 em {
+  color: #d3a96c;
+}
+
+.button {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  background: var(--gold);
+  color: #28231c;
+  padding: 12px 19px;
+  font-size: 10px;
+  letter-spacing: .06em;
+  transition: transform .25s, background .25s;
+}
+
+.button:hover {
+  transform: translateY(-3px);
+  background: #e0bc7d;
+}
+
+.footer {
+  background: #1a1914;
+  color: #eee5d6;
+  padding: 38px 7%;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr auto;
+  gap: 20px;
+  align-items: center;
+  font-size: 9px;
+}
+
+.footer .seal {
+  color: #d4b06e;
+}
+
+.footer > p {
+  line-height: 1.8;
+  color: #c1b49e;
+}
+
+.footer > div {
+  display: flex;
+  gap: 17px;
+}
+
+.footer a:hover {
+  color: #dbbb80;
+}
+
+.footer > small {
+  font-size: 7px;
+  letter-spacing: .14em;
+  color: #b5aa96;
+}
+
+.page-hero {
+  height: 570px;
+  position: relative;
+  overflow: hidden;
+  color: white;
+  background: #6e5037;
+}
+
+.page-hero .hero-photo {
+  background-image: url('https://cdn.audleytravel.com/1600/1142/60/16004483-exterior-chanoud-garh.jpg');
+  background-position: center 45%;
+}
+
+.suites-hero .hero-photo {
+  background-image: url('https://dam.mediacorp.sg/image/upload/s--AHrs_8v3--/c_fill%2Cg_auto%2Ch_1000%2Cw_1800/f_auto%2Cq_auto/ramathra-inner-courtyard-rajasthan-travel.jpg');
+}
+
+.activity-hero .hero-photo {
+  background-image: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85');
+}
+
+.dining-hero .hero-photo {
+  background-image: url('https://cdn.audleytravel.com/1600/1142/60/16004483-exterior-chanoud-garh.jpg');
+}
+
+.contact-hero .hero-photo {
+  background-image: url('https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=2000&q=85');
+}
+
+.page-title {
+  position: absolute;
+  z-index: 1;
+  left: 12%;
+  top: 53%;
+  transform: translateY(-32%);
+}
+
+.page-title h1 {
+  font-size: clamp(55px, 8vw, 95px);
+}
+
+.page-index {
+  position: absolute;
+  bottom: 20px;
+  right: 6%;
+  z-index: 1;
+  font-size: 7px;
+  letter-spacing: .16em;
+}
+
+.page-intro {
+  text-align: center;
+  max-width: 780px;
+  margin: auto;
+  padding-top: 82px;
+  padding-bottom: 68px;
+}
+
+.page-intro h2 {
+  font-size: clamp(42px, 5.2vw, 61px);
+}
+
+.page-intro > p:last-child {
+  max-width: 520px;
+  margin: auto;
+  font-size: 11px;
+  line-height: 2;
+  color: var(--muted);
+}
+
+.suite-detail,
+.activity-detail,
+.dining-story {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 9%;
+  padding-top: 28px;
+  padding-bottom: 100px;
+}
+
+.suite-detail.reverse .suite-detail-image,
+.activity-detail.reverse .activity-photo {
+  order: 2;
+}
+
+.suite-detail-image,
+.activity-photo,
+.dining-photo {
+  height: 440px;
+  overflow: hidden;
+}
+
+.suite-detail-image img,
+.activity-photo img,
+.dining-photo img {
+  filter: saturate(.77);
+  transition: transform .8s;
+}
+
+.suite-detail-image:hover img,
+.activity-photo:hover img,
+.dining-photo:hover img {
+  transform: scale(1.035);
+}
+
+.suite-detail-copy {
+  max-width: 410px;
+}
+
+.suite-detail-copy > small,
+.activity-detail > div > small,
+.dining-story > div > small {
+  font-size: 8px;
+  letter-spacing: .17em;
+  color: var(--rust);
+  font-weight: 600;
+}
+
+.suite-detail-copy h2,
+.activity-detail h2,
+.dining-story h2 {
+  margin: 15px 0;
+}
+
+.suite-detail-copy ul {
+  padding: 0;
+  margin: 20px 0 7px;
+  list-style: none;
+  border-top: 1px solid #cbbda5;
+}
+
+.suite-detail-copy li {
+  font-size: 10px;
+  color: var(--muted);
+  padding: 8px 0;
+  border-bottom: 1px solid #cbbda5;
+}
+
+.activity-detail {
+  padding-top: 15px;
+  padding-bottom: 80px;
+}
+
+.activity-detail h2 {
+  font-size: clamp(38px, 4.7vw, 55px);
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 7px 10px;
+  border: 1px solid #c6b699;
+  font-size: 7px;
+  letter-spacing: .14em;
+  color: var(--olive);
+}
+
+.dining-story {
+  padding-top: 12px;
+  padding-bottom: 77px;
+}
+
+.dining-photo {
+  height: 475px;
+}
+
+.meal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  padding-top: 0;
+  padding-bottom: 96px;
+}
+
+.meal-grid article {
+  position: relative;
+  border-top: 1px solid #bcad93;
+  padding: 15px 8px 10px 0;
+}
+
+.meal-grid article > small {
+  font-size: 7px;
+  letter-spacing: .15em;
+  color: var(--rust);
+}
+
+.meal-grid article > i {
+  float: right;
+  font: 13px var(--serif);
+  color: #ad9b7d;
+}
+
+.meal-grid h3 {
+  font: 500 29px/1.15 var(--serif);
+  margin: 27px 0 10px;
+}
+
+.meal-grid h3 em {
+  color: var(--rust);
+  font-weight: 400;
+}
+
+.meal-grid p {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 270px;
+}
+
+.chai {
+  min-height: 400px;
+  background: linear-gradient(90deg, #282117b8, #2c23154d), url('https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1900&q=85') center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 65px 13%;
+  color: #fff;
+}
+
+.chai > div {
+  max-width: 390px;
+}
+
+.chai .eyebrow {
+  color: #ddbd80;
+}
+
+.chai h2 {
+  font-size: 51px;
+}
+
+.chai h2 em {
+  color: #d9b16c;
+}
+
+.chai > div > p:not(.eyebrow) {
+  font-size: 11px;
+  line-height: 2;
+  color: #eee3d0;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 12%;
+  padding-top: 90px;
+  padding-bottom: 95px;
+}
+
+.contact h2 {
+  font-size: clamp(40px, 5vw, 58px);
+}
+
+.contact > div > p:not(.eyebrow) {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 2;
+  max-width: 340px;
+}
+
+.contact dl {
+  margin-top: 24px;
+}
+
+.contact dt {
+  font-size: 7px;
+  letter-spacing: .15em;
+  color: var(--rust);
+  margin-top: 18px;
+}
+
+.contact dd {
+  margin: 2px 0;
+  font: 17px var(--serif);
+  line-height: 1.6;
+}
+
+.contact dd:last-child {
+  font: 10px/1.8 var(--sans);
+  color: var(--muted);
+}
+
+.contact form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.contact label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 8px;
+  letter-spacing: .07em;
+  color: var(--muted);
+}
+
+.contact input,
+.contact textarea,
+.contact select {
+  border: 0;
+  border-bottom: 1px solid #c4b69e;
+  padding: 10px 0;
+  background: transparent;
+  color: var(--ink);
+  outline: none;
+  font: 12px var(--sans);
+  border-radius: 0;
+}
+
+.contact input:focus,
+.contact textarea:focus,
+.contact select:focus {
+  border-color: var(--rust);
+}
+
+.contact textarea {
+  resize: vertical;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.contact form .button {
+  border: 0;
+  align-self: flex-start;
+  cursor: pointer;
+}
+
+.contact form > small {
+  font-size: 8px;
+  color: var(--muted);
+}
+
+.map {
+  height: 410px;
+  position: relative;
+  overflow: hidden;
+}
+
+.map > img {
+  filter: saturate(.7) brightness(.76);
+}
+
+.map-card {
+  position: absolute;
+  left: 10%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 270px;
+  background: var(--cream);
+  padding: 24px 28px;
+}
+
+.map-card > span {
+  font: 30px var(--serif);
+  color: var(--rust);
+}
+
+.map-card .eyebrow {
+  font-size: 7px;
+  margin: 5px 0;
+}
+
+.map-card h3 {
+  font: 24px var(--serif);
+  margin: 0;
+}
+
+.map-card > p:not(.eyebrow) {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.map-card .link {
+  margin-top: 0;
+}
+
+@keyframes hero-arrive {
+  from {
+    transform: scale(1.1);
+  }
+
+  to {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes copy-arrive {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .header {
+    padding: 0 4%;
+  }
+
+  .header nav {
+    gap: 11px;
+    font-size: 9px;
+  }
+
+  .section {
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+
+  .intro {
+    grid-template-columns: .25fr 1fr 1fr;
+    gap: 4vw;
+  }
+
+  .room-image {
+    height: 290px;
+  }
+
+  .suite-detail,
+  .activity-detail,
+  .dining-story {
+    gap: 6%;
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+
+  .suite-detail-image,
+  .activity-photo,
+  .dining-photo {
+    height: 380px;
+  }
+
+  .footer {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 12px;
+  }
+}
+
+@media (max-width: 680px) {
+  .header {
+    height: auto;
+    min-height: 88px;
+    padding: 12px 5%;
+    display: block;
+    background: #28231ed9;
+  }
+
+  .brand {
+    height: 34px;
+    font-size: 11px;
+  }
+
+  .header nav {
+    margin: 10px -1% 0;
+    padding: 0 1% 5px;
+    display: flex;
+    gap: 19px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #b38c54 transparent;
+    font-size: 9px;
+  }
+
+  .header nav a {
+    flex: 0 0 auto;
+    padding: 5px 0;
+  }
+
+  .header nav .nav-cta {
+    padding: 5px 9px;
+  }
+
+  .hero {
+    height: 92svh;
+    min-height: 600px;
+    max-height: 810px;
+  }
+
+  .hero-photo {
+    background-position: 58% center;
+  }
+
+  .hero-copy {
+    left: 8%;
+    right: 5%;
+    top: 49%;
+  }
+
+  .hero h1 {
+    font-size: clamp(54px, 12.5vw, 77px);
+  }
+
+  .hero-copy > p:not(.kicker) {
+    font-size: 11px;
+  }
+
+  .sun-disc {
+    right: 8%;
+    top: 22%;
+    font-size: 43px;
+  }
+
+  .coords {
+    left: 6%;
+    font-size: 6px;
+  }
+
+  .scroll {
+    display: none;
+  }
+
+  .section {
+    padding: 70px 7%;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .intro-stamp {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 30px;
+    padding: 0;
+  }
+
+  .intro-stamp small {
+    margin: 0;
+  }
+
+  .intro-copy h2 {
+    font-size: 46px;
+  }
+
+  .intro-photo {
+    height: clamp(265px, 78vw, 355px);
+    margin: 5px 0 6px 11%;
+  }
+
+  .ribbon {
+    font-size: 9px;
+  }
+
+  .rooms {
+    padding-top: 74px;
+    padding-bottom: 80px;
+  }
+
+  .section-title {
+    display: block;
+    margin-bottom: 25px;
+  }
+
+  .section-title h2 {
+    font-size: 45px;
+  }
+
+  .room-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .room-image {
+    height: clamp(260px, 78vw, 375px);
+  }
+
+  .quote {
+    height: 365px;
+  }
+
+  .quote p {
+    font-size: 29px;
+  }
+
+  .days {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .days-copy h2 {
+    font-size: 47px;
+  }
+
+  .day-list a {
+    height: 63px;
+    gap: 11px;
+  }
+
+  .day-list span {
+    font-size: 16px;
+  }
+
+  .food {
+    grid-template-columns: 1fr;
+  }
+
+  .food-photo {
+    height: clamp(295px, 83vw, 410px);
+  }
+
+  .food-copy {
+    padding: 48px 8% 56px;
+  }
+
+  .food-copy h2 {
+    font-size: 47px;
+  }
+
+  .closing {
+    padding: 69px 15px 70px;
+  }
+
+  .closing h2 {
+    font-size: 54px;
+  }
+
+  .footer {
+    padding: 30px 7%;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+  }
+
+  .footer > p {
+    font-size: 9px;
+    margin: 0;
+  }
+
+  .footer > div {
+    grid-column: 1;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .footer > small {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 6px;
+  }
+
+  .page-hero {
+    height: 470px;
+  }
+
+  .page-title {
+    left: 8%;
+    right: 4%;
+    top: 57%;
+  }
+
+  .page-title h1 {
+    font-size: clamp(52px, 12vw, 74px);
+  }
+
+  .page-index {
+    font-size: 6px;
+  }
+
+  .page-intro {
+    padding-top: 73px;
+    padding-bottom: 49px;
+  }
+
+  .page-intro h2 {
+    font-size: 45px;
+  }
+
+  .page-intro > p:last-child {
+    font-size: 10px;
+  }
+
+  .suite-detail,
+  .activity-detail,
+  .dining-story {
+    grid-template-columns: 1fr;
+    gap: 23px;
+    padding-top: 12px;
+    padding-bottom: 65px;
+  }
+
+  .suite-detail.reverse .suite-detail-image,
+  .activity-detail.reverse .activity-photo {
+    order: 0;
+  }
+
+  .suite-detail-image,
+  .activity-photo,
+  .dining-photo {
+    height: clamp(260px, 78vw, 380px);
+  }
+
+  .suite-detail-copy h2,
+  .activity-detail h2,
+  .dining-story h2 {
+    font-size: 46px;
+    margin: 13px 0;
+  }
+
+  .meal-grid {
+    grid-template-columns: 1fr;
+    gap: 3px;
+    padding-top: 0;
+    padding-bottom: 70px;
+  }
+
+  .meal-grid article {
+    padding: 15px 0;
+  }
+
+  .meal-grid h3 {
+    font-size: 27px;
+    margin: 15px 0 6px;
+  }
+
+  .meal-grid p {
+    max-width: none;
+  }
+
+  .chai {
+    min-height: 360px;
+    justify-content: flex-start;
+    padding: 55px 8%;
+  }
+
+  .chai h2 {
+    font-size: 46px;
+  }
+
+  .contact {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-top: 70px;
+    padding-bottom: 65px;
+  }
+
+  .contact h2 {
+    font-size: 46px;
+  }
+
+  .form-row {
+    gap: 12px;
+  }
+
+  .map {
+    height: 360px;
+  }
+
+  .map-card {
+    left: 7%;
+    width: 250px;
+    padding: 20px 23px;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand {
+    font-size: 10px;
+  }
+
+  .hero h1 {
+    font-size: 49px;
+  }
+
+  .footer {
+    grid-template-columns: 1fr;
+  }
+
+  .footer > p,
+  .footer > div,
+  .footer > small {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

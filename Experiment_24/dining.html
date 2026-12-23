@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dining at the Fort — Kesariya Garh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:#f2eadb;
+  --ink:#30271e;
+  --rust:#a54f34;
+  --gold:#ca9f61;
+  --muted:#766a59;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',Arial,sans-serif
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px
+}
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font:14px/1.75 var(--sans)
+}
+a {
+  color:inherit;
+  text-decoration:none
+}
+img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block
+}
+.header {
+  height:82px;
+  position:absolute;
+  z-index:5;
+  inset:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6%;
+  color:#f5ead6;
+  border-bottom:1px solid #fff2
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  font-size:12px;
+  letter-spacing:.19em;
+  line-height:1
+}
+.brand small {
+  display:block;
+  font-size:7px;
+  color:#d0bc9e;
+  letter-spacing:.2em;
+  margin-top:6px
+}
+.seal {
+  width:36px;
+  height:36px;
+  border:1px solid #d5b577;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font:21px var(--serif);
+  color:#e1c38c
+}
+.header nav {
+  display:flex;
+  align-items:center;
+  gap:clamp(13px,2vw,29px);
+  font-size:10px;
+  white-space:nowrap
+}
+.header nav a {
+  transition:color .25s
+}
+.header nav a:hover,.header nav .current {
+  color:#e8bf7b
+}
+.nav-cta {
+  border:1px solid #d0b985;
+  padding:9px 14px
+}
+.nav-cta b {
+  padding-left:6px
+}
+.hero-photo,.page-hero .hero-photo {
+  position:absolute;
+  inset:0;
+  background:url('https://cdn.audleytravel.com/1600/1142/60/16004483-exterior-chanoud-garh.jpg') center 49%/cover;
+  animation:hero-arrive 2s cubic-bezier(.2,.7,.2,1) both
+}
+.hero-photo:after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#211d17bd,#281f175c 52%,#2018101c),linear-gradient(0deg,#211d1780,transparent 40%)
+}
+.kicker,.eyebrow {
+  font-size:9px;
+  letter-spacing:.2em;
+  font-weight:600;
+  color:var(--rust);
+  margin:0 0 18px
+}
+.page-title .kicker {
+  color:#e9d5b3
+}
+.page-title h1 {
+  font:500 clamp(55px,8.7vw,108px)/.98 var(--serif);
+  letter-spacing:-.05em;
+  margin:0
+}
+.page-title h1 em {
+  font-weight:400;
+  color:#d8ad6c
+}
+.section {
+  padding:106px 10%
+}
+.closing h2,.page-intro h2,.dining-story h2,.chai h2 {
+  font:500 clamp(39px,5vw,62px)/1.1 var(--serif);
+  letter-spacing:-.04em;
+  margin:0 0 19px
+}
+.closing h2 em,.page-intro h2 em,.dining-story h2 em,.chai h2 em {
+  color:var(--rust);
+  font-weight:400
+}
+.dining-story>div>p,.chai>div>p {
+  font-size:11px;
+  line-height:2;
+  color:var(--muted);
+  max-width:370px
+}
+.link {
+  display:inline-block;
+  border-bottom:1px solid #b7a387;
+  padding-bottom:6px;
+  margin-top:12px;
+  font-size:10px;
+  font-weight:600
+}
+.link span {
+  padding-left:9px
+}
+.link:hover {
+  color:var(--rust)
+}
+.closing {
+  position:relative;
+  text-align:center;
+  background:#2a261f;
+  color:var(--cream);
+  padding:78px 15px 82px;
+  overflow:hidden
+}
+.closing .eyebrow {
+  color:#d4ad70;
+  margin:8px 0 10px
+}
+.closing h2 {
+  font-size:clamp(47px,6.5vw,73px);
+  margin-bottom:24px
+}
+.closing h2 em {
+  color:#d3a96c
+}
+.button {
+  display:inline-flex;
+  gap:12px;
+  align-items:center;
+  background:var(--gold);
+  color:#28231c;
+  padding:12px 19px;
+  font-size:10px;
+  letter-spacing:.06em;
+  transition:transform .25s,background .25s
+}
+.button:hover {
+  transform:translateY(-3px);
+  background:#e0bc7d
+}
+.footer {
+  background:#1a1914;
+  color:#eee5d6;
+  padding:38px 7%;
+  display:grid;
+  grid-template-columns:1.2fr 1fr 1fr auto;
+  gap:20px;
+  align-items:center;
+  font-size:9px
+}
+.footer .seal {
+  color:#d4b06e
+}
+.footer>p {
+  line-height:1.8;
+  color:#c1b49e
+}
+.footer>div {
+  display:flex;
+  gap:17px
+}
+.footer a:hover {
+  color:#dbbb80
+}
+.footer>small {
+  font-size:7px;
+  letter-spacing:.14em;
+  color:#b5aa96
+}
+.page-hero {
+  height:570px;
+  position:relative;
+  overflow:hidden;
+  color:white;
+  background:#6e5037
+}
+.page-hero .hero-photo {
+  background-image:url('https://cdn.audleytravel.com/1600/1142/60/16004483-exterior-chanoud-garh.jpg');
+  background-position:center 45%
+}
+.dining-hero .hero-photo {
+  background-image:url('https://cdn.audleytravel.com/1600/1142/60/16004483-exterior-chanoud-garh.jpg')
+}
+.page-title {
+  position:absolute;
+  z-index:1;
+  left:12%;
+  top:53%;
+  transform:translateY(-32%)
+}
+.page-title h1 {
+  font-size:clamp(55px,8vw,95px)
+}
+.page-index {
+  position:absolute;
+  bottom:20px;
+  right:6%;
+  z-index:1;
+  font-size:7px;
+  letter-spacing:.16em
+}
+.page-intro {
+  text-align:center;
+  max-width:780px;
+  margin:auto;
+  padding-top:82px;
+  padding-bottom:68px
+}
+.page-intro h2 {
+  font-size:clamp(42px,5.2vw,61px)
+}
+.page-intro>p:last-child {
+  max-width:520px;
+  margin:auto;
+  font-size:11px;
+  line-height:2;
+  color:var(--muted)
+}
+.dining-story {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:9%;
+  padding-top:28px;
+  padding-bottom:100px
+}
+.dining-photo {
+  height:440px;
+  overflow:hidden
+}
+.dining-photo img {
+  filter:saturate(.77);
+  transition:transform .8s
+}
+.dining-photo:hover img {
+  transform:scale(1.035)
+}
+.dining-story>div>small {
+  font-size:8px;
+  letter-spacing:.17em;
+  color:var(--rust);
+  font-weight:600
+}
+.dining-story h2 {
+  margin:15px 0
+}
+.dining-story {
+  padding-top:12px;
+  padding-bottom:77px
+}
+.dining-photo {
+  height:475px
+}
+.meal-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+  padding-top:0;
+  padding-bottom:96px
+}
+.meal-grid article {
+  position:relative;
+  border-top:1px solid #bcad93;
+  padding:15px 8px 10px 0
+}
+.meal-grid article>small {
+  font-size:7px;
+  letter-spacing:.15em;
+  color:var(--rust)
+}
+.meal-grid article>i {
+  float:right;
+  font:13px var(--serif);
+  color:#ad9b7d
+}
+.meal-grid h3 {
+  font:500 29px/1.15 var(--serif);
+  margin:27px 0 10px
+}
+.meal-grid h3 em {
+  color:var(--rust);
+  font-weight:400
+}
+.meal-grid p {
+  font-size:10px;
+  color:var(--muted);
+  line-height:1.9;
+  max-width:270px
+}
+.chai {
+  min-height:400px;
+  background:linear-gradient(90deg,#282117b8,#2c23154d),url('https://i.pinimg.com/236x/08/17/59/0817591c5e227f886fffa1b0d4241b0c.jpg') center/cover;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  padding:65px 13%;
+  color:#fff
+}
+.chai>div {
+  max-width:390px
+}
+.chai .eyebrow {
+  color:#ddbd80
+}
+.chai h2 {
+  font-size:51px
+}
+.chai h2 em {
+  color:#d9b16c
+}
+.chai>div>p:not(.eyebrow) {
+  font-size:11px;
+  line-height:2;
+  color:#eee3d0
+}
+@keyframes hero-arrive {
+  from {
+    transform:scale(1.1)
+  }
+  to {
+    transform:scale(1.02)
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important
+  }
+}
+@media(max-width:900px) {
+  .header {
+    padding:0 4%
+  }
+  .header nav {
+    gap:11px;
+    font-size:9px
+  }
+  .section {
+    padding-left:7%;
+    padding-right:7%
+  }
+  .dining-story {
+    gap:6%;
+    padding-left:7%;
+    padding-right:7%
+  }
+  .dining-photo {
+    height:380px
+  }
+  .footer {
+    grid-template-columns:1fr 1fr;
+    row-gap:12px
+  }
+}
+@media(max-width:680px) {
+  .header {
+    height:auto;
+    min-height:88px;
+    padding:12px 5%;
+    display:block;
+    background:#28231ed9
+  }
+  .brand {
+    height:34px;
+    font-size:11px
+  }
+  .header nav {
+    margin:10px -1% 0;
+    padding:0 1% 5px;
+    display:flex;
+    gap:19px;
+    overflow-x:auto;
+    scrollbar-width:thin;
+    scrollbar-color:#b38c54 transparent;
+    font-size:9px
+  }
+  .header nav a {
+    flex:0 0 auto;
+    padding:5px 0
+  }
+  .header nav .nav-cta {
+    padding:5px 9px
+  }
+  .hero-photo {
+    background-position:58% center
+  }
+  .section {
+    padding:70px 7%
+  }
+  .closing {
+    padding:69px 15px 70px
+  }
+  .closing h2 {
+    font-size:54px
+  }
+  .footer {
+    padding:30px 7%;
+    grid-template-columns:1fr 1fr;
+    gap:13px
+  }
+  .footer>p {
+    font-size:9px;
+    margin:0
+  }
+  .footer>div {
+    grid-column:1;
+    flex-direction:column;
+    gap:5px
+  }
+  .footer>small {
+    grid-column:2;
+    grid-row:2;
+    font-size:6px
+  }
+  .page-hero {
+    height:470px
+  }
+  .page-title {
+    left:8%;
+    right:4%;
+    top:57%
+  }
+  .page-title h1 {
+    font-size:clamp(52px,12vw,74px)
+  }
+  .page-index {
+    font-size:6px
+  }
+  .page-intro {
+    padding-top:73px;
+    padding-bottom:49px
+  }
+  .page-intro h2 {
+    font-size:45px
+  }
+  .page-intro>p:last-child {
+    font-size:10px
+  }
+  .dining-story {
+    grid-template-columns:1fr;
+    gap:23px;
+    padding-top:12px;
+    padding-bottom:65px
+  }
+  .dining-photo {
+    height:clamp(260px,78vw,380px)
+  }
+  .dining-story h2 {
+    font-size:46px;
+    margin:13px 0
+  }
+  .meal-grid {
+    grid-template-columns:1fr;
+    gap:3px;
+    padding-top:0;
+    padding-bottom:70px
+  }
+  .meal-grid article {
+    padding:15px 0
+  }
+  .meal-grid h3 {
+    font-size:27px;
+    margin:15px 0 6px
+  }
+  .meal-grid p {
+    max-width:none
+  }
+  .chai {
+    min-height:360px;
+    justify-content:flex-start;
+    padding:55px 8%
+  }
+  .chai h2 {
+    font-size:46px
+  }
+}
+@media(max-width:360px) {
+  .brand {
+    font-size:10px
+  }
+  .footer {
+    grid-template-columns:1fr
+  }
+  .footer>p,.footer>div,.footer>small {
+    grid-column:1;
+    grid-row:auto
+  }
+}
+</style>
+</head>
+<body>
+<header class="header">
+<a class="brand" href="index.html">
+<span class="seal">क</span>
+<span>KESARIYA GARH<small>A LIVING FORT · RAJASTHAN</small>
+</span>
+</a>
+<nav>
+<a href="index.html">The fort</a>
+<a href="suites.html">Suites</a>
+<a href="experiences.html">Things to do</a>
+<a class="current" href="dining.html">At the table</a>
+<a href="contact.html">Find us</a>
+<a class="nav-cta" href="contact.html#enquire">Come stay <b>↗</b>
+</a>
+</nav>
+</header>
+<main>
+<section class="page-hero dining-hero">
+<div class="hero-photo">
+</div>
+<div class="shade">
+</div>
+<div class="page-title">
+<p class="kicker">FAMILY RECIPES · MARKET FRESH · MADE SLOW</p>
+<h1>There's always<br>
+<em>room for one more.</em>
+</h1>
+</div>
+<small class="page-index">04 — AT THE TABLE</small>
+</section>
+<section class="page-intro section">
+<p class="eyebrow">PULL UP A CHOWKI</p>
+<h2>Cooked with care.<br>
+<em>Shared with love.</em>
+</h2>
+<p>The kitchen follows the seasons and the village market. Expect the food we grew up eating: fragrant, generous and never in a hurry.</p>
+</section>
+<section class="dining-story section">
+<div class="dining-photo">
+<img src="https://i.pinimg.com/736x/44/14/e5/4414e5901cb9cb3dd041448a6eeee467.jpg" alt="Traditional Indian dishes spread out for a shared family meal">
+</div>
+<div>
+<small>THE FORT KITCHEN</small>
+<h2>A little smoke.<br>
+<em>A lot of soul.</em>
+</h2>
+<p>Spices pounded fresh in the sil-batta. Bajra roti puffing on the chulha. Pickles and chutneys from family recipes. Our cooks make what the season brings and what the day calls for.</p>
+<a class="link" href="contact.html#enquire">Save a seat at the table <span>↗</span>
+</a>
+</div>
+</section>
+<section class="meal-grid section">
+<article>
+<small>06:30 — 10:30</small>
+<i>01</i>
+<h3>Subah ka<br>
+<em>nashta</em>
+</h3>
+<p>Hot parathas, seasonal fruit, poha and chai. Breakfast is a slow start, as it should be.</p>
+</article>
+<article>
+<small>12:30 — 15:00</small>
+<i>02</i>
+<h3>Lunch in<br>
+<em>the chowk</em>
+</h3>
+<p>Dal baati, fresh rotis, and whatever looked good at the haat. A thali with something new in every katori.</p>
+</article>
+<article>
+<small>19:30 — LATE</small>
+<i>03</i>
+<h3>Raat ki<br>
+<em>daawat</em>
+</h3>
+<p>Supper by lamplight. A changing menu, an open sky, and maybe one more song after dessert.</p>
+</article>
+</section>
+<section class="chai">
+<div>
+<p class="eyebrow">THE KETTLE IS NEVER FAR</p>
+<h2>Chai tastes<br>
+<em>better here.</em>
+</h2>
+<p>Adrak, elaichi, or simply milky and strong. Take your cup to the jharokha and watch the fort wake up.</p>
+</div>
+</section>
+<section class="closing">
+<p class="eyebrow">WE SAVED YOU A PLACE</p>
+<h2>Come hungry.<br>
+<em>Leave smiling.</em>
+</h2>
+<a class="button" href="contact.html#enquire">Join us <span>↗</span>
+</a>
+</section>
+</main>
+<footer class="footer">
+<a class="brand" href="index.html">
+<span class="seal">क</span>
+<span>KESARIYA GARH<small>A LIVING FORT · RAJASTHAN</small>
+</span>
+</a>
+<p>Aravalli foothills<br>Rajasthan, India</p>
+<div>
+<a href="mailto:hello@kesariyagarh.in">Write us a note ↗</a>
+<a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram ↗</a>
+</div>
+<small>© KESARIYA GARH 2026</small>
+</footer>
+</body>
+</html>

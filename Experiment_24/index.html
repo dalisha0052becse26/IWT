@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A warm, lived-in heritage fort stay in Rajasthan.">
+<title>Kesariya Garh — A Fort Stay in Rajasthan</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream:#f2eadb;
+  --sand:#e4d5bd;
+  --ink:#30271e;
+  --rust:#a54f34;
+  --olive:#555741;
+  --gold:#ca9f61;
+  --muted:#766a59;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',Arial,sans-serif
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px
+}
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font:14px/1.75 var(--sans)
+}
+a {
+  color:inherit;
+  text-decoration:none
+}
+img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block
+}
+.header {
+  height:82px;
+  position:absolute;
+  z-index:5;
+  inset:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6%;
+  color:#f5ead6;
+  border-bottom:1px solid #fff2
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  font-size:12px;
+  letter-spacing:.19em;
+  line-height:1
+}
+.brand small {
+  display:block;
+  font-size:7px;
+  color:#d0bc9e;
+  letter-spacing:.2em;
+  margin-top:6px
+}
+.seal {
+  width:36px;
+  height:36px;
+  border:1px solid #d5b577;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font:21px var(--serif);
+  color:#e1c38c
+}
+.header nav {
+  display:flex;
+  align-items:center;
+  gap:clamp(13px,2vw,29px);
+  font-size:10px;
+  white-space:nowrap
+}
+.header nav a {
+  transition:color .25s
+}
+.header nav a:hover,.header nav .current {
+  color:#e8bf7b
+}
+.nav-cta {
+  border:1px solid #d0b985;
+  padding:9px 14px
+}
+.nav-cta b {
+  padding-left:6px
+}
+.hero {
+  height:min(900px,100svh);
+  min-height:620px;
+  position:relative;
+  color:#fff;
+  background:#51402d;
+  overflow:hidden
+}
+.hero-photo {
+  position:absolute;
+  inset:0;
+  background:url('https://cdn.audleytravel.com/1600/1142/60/16004483-exterior-chanoud-garh.jpg') center 49%/cover;
+  animation:hero-arrive 2s cubic-bezier(.2,.7,.2,1) both
+}
+.hero-photo:after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#211d17bd,#281f175c 52%,#2018101c),linear-gradient(0deg,#211d1780,transparent 40%)
+}
+.hero-copy {
+  position:absolute;
+  z-index:1;
+  left:12%;
+  top:47%;
+  transform:translateY(-38%);
+  animation:copy-arrive 1.2s .25s both
+}
+.kicker,.eyebrow {
+  font-size:9px;
+  letter-spacing:.2em;
+  font-weight:600;
+  color:var(--rust);
+  margin:0 0 18px
+}
+.hero .kicker {
+  color:#e9d5b3
+}
+.hero h1 {
+  font:500 clamp(55px,8.7vw,108px)/.98 var(--serif);
+  letter-spacing:-.05em;
+  margin:0
+}
+.hero h1 em {
+  font-weight:400;
+  color:#d8ad6c
+}
+.hero-copy>p:not(.kicker) {
+  font-size:12px;
+  line-height:1.9;
+  color:#f0e6d7;
+  margin:22px 0
+}
+.seal-link {
+  width:91px;
+  height:91px;
+  border:1px solid #e1c48e;
+  border-radius:50%;
+  display:grid;
+  place-content:center;
+  text-align:center;
+  font-size:7px;
+  letter-spacing:.17em;
+  line-height:1.5;
+  transition:background .3s,color .3s,transform .3s
+}
+.seal-link span {
+  font-size:15px
+}
+.seal-link:hover {
+  background:#e0bd7c;
+  color:var(--ink);
+  transform:rotate(-8deg)
+}
+.coords,.scroll {
+  position:absolute;
+  z-index:1;
+  bottom:23px;
+  color:#e9ddc7;
+  font-size:7px;
+  letter-spacing:.17em
+}
+.coords {
+  left:6%
+}
+.scroll {
+  left:50%;
+  transform:translateX(-50%)
+}
+.section {
+  padding:106px 10%
+}
+.intro {
+  display:grid;
+  grid-template-columns:.45fr .9fr 1.2fr;
+  gap:5vw;
+  align-items:center
+}
+.intro-stamp {
+  font:42px var(--serif);
+  color:var(--rust);
+  align-self:start;
+  padding-top:15px
+}
+.intro-stamp small {
+  display:block;
+  font:7px/1.6 var(--sans);
+  letter-spacing:.2em;
+  color:var(--ink);
+  margin-top:9px
+}
+.intro-copy h2,.section-title h2,.days-copy h2,.food-copy h2,.closing h2 {
+  font:500 clamp(39px,5vw,62px)/1.1 var(--serif);
+  letter-spacing:-.04em;
+  margin:0 0 19px
+}
+.intro-copy h2 em,.section-title h2 em,.days-copy h2 em,.food-copy h2 em,.closing h2 em {
+  color:var(--rust);
+  font-weight:400
+}
+.intro-copy>p:not(.eyebrow),.days-copy>p:not(.eyebrow),.food-copy>p:not(.eyebrow) {
+  font-size:11px;
+  line-height:2;
+  color:var(--muted);
+  max-width:370px
+}
+.link {
+  display:inline-block;
+  border-bottom:1px solid #b7a387;
+  padding-bottom:6px;
+  margin-top:12px;
+  font-size:10px;
+  font-weight:600
+}
+.link span {
+  padding-left:9px
+}
+.link:hover {
+  color:var(--rust)
+}
+.intro-photo {
+  height:380px;
+  position:relative;
+  margin:0
+}
+.intro-photo img {
+  filter:saturate(.78)
+}
+.intro-photo figcaption {
+  position:absolute;
+  bottom:-23px;
+  right:0;
+  color:var(--muted);
+  font-size:8px
+}
+.ribbon {
+  overflow:hidden;
+  background:var(--olive);
+  color:#f2e6d0;
+  font:11px var(--serif);
+  letter-spacing:.13em;
+  white-space:nowrap;
+  padding:12px 0
+}
+.ribbon div {
+  width:max-content;
+  animation:marquee 35s linear infinite
+}
+.rooms {
+  background:var(--sand);
+  padding-top:98px;
+  padding-bottom:111px
+}
+.section-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:30px
+}
+.section-title h2 {
+  margin:0
+}
+.section-title .link {
+  margin-bottom:7px
+}
+.room-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px
+}
+.room-image {
+  height:350px;
+  position:relative;
+  overflow:hidden;
+  background:#d4c2a5
+}
+.room-image img {
+  filter:saturate(.78);
+  transition:transform .7s
+}
+.room:hover img {
+  transform:scale(1.045)
+}
+.room-image>span {
+  position:absolute;
+  top:12px;
+  left:14px;
+  color:#fff;
+  font:12px var(--serif)
+}
+.room-image>b {
+  position:absolute;
+  right:13px;
+  bottom:13px;
+  background:var(--cream);
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-weight:400;
+  transition:transform .3s
+}
+.room:hover .room-image>b {
+  transform:rotate(45deg)
+}
+.room>small {
+  display:block;
+  font-size:7px;
+  letter-spacing:.16em;
+  color:var(--rust);
+  margin-top:14px
+}
+.room h3 {
+  font:500 23px var(--serif);
+  margin:2px 0
+}
+.quote {
+  height:470px;
+  position:relative;
+  color:#fff;
+  overflow:hidden
+}
+.quote>img {
+  position:absolute;
+  inset:0;
+  filter:saturate(.72)
+}
+.quote:after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:#201a14a1
+}
+.quote>div {
+  position:absolute;
+  z-index:1;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center
+}
+.quote p {
+  font:clamp(28px,4vw,45px)/1.35 var(--serif);
+  margin:21px 0
+}
+.quote p em {
+  color:#dcb777
+}
+.quote small {
+  font-size:7px;
+  letter-spacing:.2em
+}
+.days {
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:11%;
+  align-items:center
+}
+.days-copy {
+  max-width:345px
+}
+.days-copy h2 {
+  font-size:clamp(43px,5.2vw,62px)
+}
+.day-list {
+  border-top:1px solid #c7b99f
+}
+.day-list a {
+  height:70px;
+  border-bottom:1px solid #c7b99f;
+  display:flex;
+  align-items:center;
+  gap:17px;
+  transition:padding .25s,color .25s
+}
+.day-list a:hover {
+  padding-left:10px;
+  color:var(--rust)
+}
+.day-list small {
+  font:12px var(--serif);
+  color:var(--rust)
+}
+.day-list span {
+  font:500 clamp(16px,2vw,22px) var(--serif)
+}
+.day-list b {
+  margin-left:auto;
+  font-weight:400
+}
+.food {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  background:#e4d4bb
+}
+.food-photo {
+  height:590px;
+  overflow:hidden
+}
+.food-photo img {
+  filter:saturate(.78)
+}
+.food-copy {
+  padding:11% 13%;
+  align-self:center
+}
+.food-copy h2 {
+  font-size:clamp(41px,5.4vw,65px)
+}
+.closing {
+  position:relative;
+  text-align:center;
+  background:#2a261f;
+  color:var(--cream);
+  padding:78px 15px 82px;
+  overflow:hidden
+}
+.closing .eyebrow {
+  color:#d4ad70;
+  margin:8px 0 10px
+}
+.closing h2 {
+  font-size:clamp(47px,6.5vw,73px);
+  margin-bottom:24px
+}
+.closing h2 em {
+  color:#d3a96c
+}
+.button {
+  display:inline-flex;
+  gap:12px;
+  align-items:center;
+  background:var(--gold);
+  color:#28231c;
+  padding:12px 19px;
+  font-size:10px;
+  letter-spacing:.06em;
+  transition:transform .25s,background .25s
+}
+.button:hover {
+  transform:translateY(-3px);
+  background:#e0bc7d
+}
+.footer {
+  background:#1a1914;
+  color:#eee5d6;
+  padding:38px 7%;
+  display:grid;
+  grid-template-columns:1.2fr 1fr 1fr auto;
+  gap:20px;
+  align-items:center;
+  font-size:9px
+}
+.footer .seal {
+  color:#d4b06e
+}
+.footer>p {
+  line-height:1.8;
+  color:#c1b49e
+}
+.footer>div {
+  display:flex;
+  gap:17px
+}
+.footer a:hover {
+  color:#dbbb80
+}
+.footer>small {
+  font-size:7px;
+  letter-spacing:.14em;
+  color:#b5aa96
+}
+@keyframes hero-arrive {
+  from {
+    transform:scale(1.1)
+  }
+  to {
+    transform:scale(1.02)
+  }
+}
+@keyframes copy-arrive {
+  from {
+    opacity:0;
+    translate:0 18px
+  }
+  to {
+    opacity:1;
+    translate:0 0
+  }
+}
+@keyframes marquee {
+  to {
+    transform:translateX(-50%)
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important
+  }
+}
+@media(max-width:900px) {
+  .header {
+    padding:0 4%
+  }
+  .header nav {
+    gap:11px;
+    font-size:9px
+  }
+  .section {
+    padding-left:7%;
+    padding-right:7%
+  }
+  .intro {
+    grid-template-columns:.25fr 1fr 1fr;
+    gap:4vw
+  }
+  .room-image {
+    height:290px
+  }
+  .footer {
+    grid-template-columns:1fr 1fr;
+    row-gap:12px
+  }
+}
+@media(max-width:680px) {
+  .header {
+    height:auto;
+    min-height:88px;
+    padding:12px 5%;
+    display:block;
+    background:#28231ed9
+  }
+  .brand {
+    height:34px;
+    font-size:11px
+  }
+  .header nav {
+    margin:10px -1% 0;
+    padding:0 1% 5px;
+    display:flex;
+    gap:19px;
+    overflow-x:auto;
+    scrollbar-width:thin;
+    scrollbar-color:#b38c54 transparent;
+    font-size:9px
+  }
+  .header nav a {
+    flex:0 0 auto;
+    padding:5px 0
+  }
+  .header nav .nav-cta {
+    padding:5px 9px
+  }
+  .hero {
+    height:92svh;
+    min-height:600px;
+    max-height:810px
+  }
+  .hero-photo {
+    background-position:58% center
+  }
+  .hero-copy {
+    left:8%;
+    right:5%;
+    top:49%
+  }
+  .hero h1 {
+    font-size:clamp(54px,12.5vw,77px)
+  }
+  .hero-copy>p:not(.kicker) {
+    font-size:11px
+  }
+  .coords {
+    left:6%;
+    font-size:6px
+  }
+  .scroll {
+    display:none
+  }
+  .section {
+    padding:70px 7%
+  }
+  .intro {
+    grid-template-columns:1fr;
+    gap:18px
+  }
+  .intro-stamp {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:30px;
+    padding:0
+  }
+  .intro-stamp small {
+    margin:0
+  }
+  .intro-copy h2 {
+    font-size:46px
+  }
+  .intro-photo {
+    height:clamp(265px,78vw,355px);
+    margin:5px 0 6px 11%
+  }
+  .ribbon {
+    font-size:9px
+  }
+  .rooms {
+    padding-top:74px;
+    padding-bottom:80px
+  }
+  .section-title {
+    display:block;
+    margin-bottom:25px
+  }
+  .section-title h2 {
+    font-size:45px
+  }
+  .room-grid {
+    grid-template-columns:1fr;
+    gap:24px
+  }
+  .room-image {
+    height:clamp(260px,78vw,375px)
+  }
+  .quote {
+    height:365px
+  }
+  .quote p {
+    font-size:29px
+  }
+  .days {
+    grid-template-columns:1fr;
+    gap:28px
+  }
+  .days-copy h2 {
+    font-size:47px
+  }
+  .day-list a {
+    height:63px;
+    gap:11px
+  }
+  .day-list span {
+    font-size:16px
+  }
+  .food {
+    grid-template-columns:1fr
+  }
+  .food-photo {
+    height:clamp(295px,83vw,410px)
+  }
+  .food-copy {
+    padding:48px 8% 56px
+  }
+  .food-copy h2 {
+    font-size:47px
+  }
+  .closing {
+    padding:69px 15px 70px
+  }
+  .closing h2 {
+    font-size:54px
+  }
+  .footer {
+    padding:30px 7%;
+    grid-template-columns:1fr 1fr;
+    gap:13px
+  }
+  .footer>p {
+    font-size:9px;
+    margin:0
+  }
+  .footer>div {
+    grid-column:1;
+    flex-direction:column;
+    gap:5px
+  }
+  .footer>small {
+    grid-column:2;
+    grid-row:2;
+    font-size:6px
+  }
+}
+@media(max-width:360px) {
+  .brand {
+    font-size:10px
+  }
+  .hero h1 {
+    font-size:49px
+  }
+  .footer {
+    grid-template-columns:1fr
+  }
+  .footer>p,.footer>div,.footer>small {
+    grid-column:1;
+    grid-row:auto
+  }
+}
+</style>
+</head>
+<body>
+<header class="header">
+<a class="brand" href="index.html">
+<span class="seal">क</span>
+<span>KESARIYA GARH<small>A LIVING FORT · RAJASTHAN</small>
+</span>
+</a>
+<nav>
+<a class="current" href="index.html">The fort</a>
+<a href="suites.html">Suites</a>
+<a href="experiences.html">Things to do</a>
+<a href="dining.html">At the table</a>
+<a href="contact.html">Find us</a>
+<a class="nav-cta" href="contact.html#enquire">Come stay <b>↗</b>
+</a>
+</nav>
+</header>
+<main>
+<section class="hero">
+<div class="hero-photo">
+</div>
+<div class="shade">
+</div>
+
+<div class="hero-copy">
+<p class="kicker">A FORT IN THE ARAVALLIS · RAJASTHAN</p>
+<h1>Come for<br>the fort.<br>
+<em>Stay for the feeling.</em>
+</h1>
+<p>Old stone. Slow days. The sort of welcome<br>that makes a stranger feel like family.</p>
+</div>
+<span class="coords">26° 01′ N &nbsp; 74° 38′ E &nbsp; · &nbsp; RAJASTHAN</span>
+<span class="scroll">THE GATE IS OPEN &nbsp; ↓</span>
+</section>
+<section class="intro section">
+<div class="intro-stamp"><small>BUILT TO<br>BE LIVED IN</small>
+</div>
+<div class="intro-copy">
+<p class="eyebrow">A FORT, NOT A SET</p>
+<h2>History with<br>
+<em>the lights on.</em>
+</h2>
+<p>There are old walls here, certainly. But there is also chai on the stove, a story halfway through, and someone who remembers how you take your breakfast. Kesariya Garh is an ancestral fort made for living in.</p>
+<a class="link" href="experiences.html">Get to know the fort <span>↗</span>
+</a>
+</div>
+<figure class="intro-photo">
+<img src="https://dam.mediacorp.sg/image/upload/s--AHrs_8v3--/c_fill%2Cg_auto%2Ch_750%2Cw_1100/f_auto%2Cq_auto/ramathra-inner-courtyard-rajasthan-travel.jpg" alt="A quiet garden courtyard framed by ancient fort walls and arches">
+<figcaption>The chowk, just after the morning light.</figcaption>
+</figure>
+</section>
+<div class="ribbon">
+<div> &nbsp; STONE, SHADE & SLOW MORNINGS &nbsp;  &nbsp; RAJASTHAN, FELT FROM THE INSIDE &nbsp;  &nbsp; STONE, SHADE & SLOW MORNINGS &nbsp;  &nbsp; RAJASTHAN, FELT FROM THE INSIDE &nbsp;</div>
+</div>
+<section class="rooms section">
+<div class="section-title">
+<div>
+<p class="eyebrow">SLEEP WITHIN THE WALLS</p>
+<h2>Rooms with<br>
+<em>their own stories.</em>
+</h2>
+</div>
+<a class="link" href="suites.html">See all suites <span>↗</span>
+</a>
+</div>
+<div class="room-grid">
+<a class="room" href="suites.html#suraj">
+<div class="room-image">
+<img src="https://app.suryagarhcollection.com/media/5ladjeng/suryagarh_rooms_suryagarh-suite_1.jpg" alt="Heritage suite with carved sandstone jali and Rajasthani textiles">
+<span>01</span>
+<b>↗</b>
+</div>
+<small>THE ROYAL QUARTERS</small>
+<h3>Suraj Suite</h3>
+</a>
+<a class="room" href="suites.html#chand">
+<div class="room-image">
+<img src="https://media.easemytrip.com/media/Hotel/SHL-21022546363914/Common/CommonNRRQia.jpg" alt="Heritage fort suite with sandstone arch and traditional details">
+<span>02</span>
+<b>↗</b>
+</div>
+<small>THE INNER COURTYARD</small>
+<h3>Chand Suite</h3>
+</a>
+<a class="room" href="suites.html#baori">
+<div class="room-image">
+<img src="https://res.cloudinary.com/enchanting/c_lfill%2Cq_90%2Cw_1100%2Ch_760/artemis-mdm/hotels/1136a9c5-5182-4b74-96f7-4de1789e679a.jpg" alt="A fort heritage bedroom with carved stone pillars and canopy bed">
+<span>03</span>
+<b>↗</b>
+</div>
+<small>THE OLD STEP-WELL WING</small>
+<h3>Baori Suite</h3>
+</a>
+</div>
+</section>
+<section class="quote">
+<img src="https://cdn.audleytravel.com/1600/1142/60/16004483-exterior-chanoud-garh.jpg" alt="Sandstone arches and courtyard of a Rajasthan heritage fort">
+<div>
+
+<p>“The best room in the fort<br>might be the <em>courtyard.”</em>
+</p>
+<small>TAKE YOUR TIME. YOU'RE HOME.</small>
+</div>
+</section>
+<section class="days section">
+<div class="days-copy">
+<p class="eyebrow">THE FORT HAS ITS OWN RHYTHM</p>
+<h2>Make a day<br>
+<em>of doing.</em>
+</h2>
+<p>Ride out into the hills. Sit with a local artisan. Follow the music to the courtyard after dark. Or don't go anywhere at all.</p>
+<a class="link" href="experiences.html">Find your kind of day <span>↗</span>
+</a>
+</div>
+<div class="day-list">
+<a href="experiences.html#hills">
+<small>01</small>
+<span>Aravalli hills at first light</span>
+<b>↗</b>
+</a>
+<a href="experiences.html#craft">
+<small>02</small>
+<span>Make something with a local artisan</span>
+<b>↗</b>
+</a>
+<a href="experiences.html#rampart">
+<small>03</small>
+<span>Sunset along the ramparts</span>
+<b>↗</b>
+</a>
+<a href="experiences.html#music">
+<small>04</small>
+<span>Folk music around the fire</span>
+<b>↗</b>
+</a>
+</div>
+</section>
+<section class="food">
+<div class="food-photo">
+<img src="https://i.pinimg.com/736x/44/14/e5/4414e5901cb9cb3dd041448a6eeee467.jpg" alt="A generous, colorful Indian meal served to share">
+</div>
+<div class="food-copy">
+<p class="eyebrow">FRESH FROM THE CHULHA</p>
+<h2>Come hungry.<br>
+<em>Leave family.</em>
+</h2>
+<p>Bajra roti on the tawa, slow-cooked dal, chutney ground that morning. Recipes from the family, produce from the village, and always one more helping.</p>
+<a class="link" href="dining.html">Pull up a chair <span>↗</span>
+</a>
+</div>
+</section>
+<section class="closing">
+
+<p class="eyebrow">THE GATE IS OPEN</p>
+<h2>Let the fort<br>
+<em>keep you awhile.</em>
+</h2>
+<a class="button" href="contact.html#enquire">Plan your stay <span>↗</span>
+</a>
+</section>
+</main>
+<footer class="footer">
+<a class="brand" href="index.html">
+<span class="seal">क</span>
+<span>KESARIYA GARH<small>A LIVING FORT · RAJASTHAN</small>
+</span>
+</a>
+<p>Aravalli foothills<br>Rajasthan, India</p>
+<div>
+<a href="mailto:hello@kesariyagarh.in">Write us a note ↗</a>
+<a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram ↗</a>
+</div>
+<small>© KESARIYA GARH 2026</small>
+</footer>
+</body>
+</html>

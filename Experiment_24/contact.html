@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find the Fort — Kesariya Garh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:#f2eadb;
+  --ink:#30271e;
+  --rust:#a54f34;
+  --gold:#ca9f61;
+  --muted:#766a59;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',Arial,sans-serif
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px
+}
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font:14px/1.75 var(--sans)
+}
+a {
+  color:inherit;
+  text-decoration:none
+}
+img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block
+}
+.header {
+  height:82px;
+  position:absolute;
+  z-index:5;
+  inset:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6%;
+  color:#f5ead6;
+  border-bottom:1px solid #fff2
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  font-size:12px;
+  letter-spacing:.19em;
+  line-height:1
+}
+.brand small {
+  display:block;
+  font-size:7px;
+  color:#d0bc9e;
+  letter-spacing:.2em;
+  margin-top:6px
+}
+.seal {
+  width:36px;
+  height:36px;
+  border:1px solid #d5b577;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font:21px var(--serif);
+  color:#e1c38c
+}
+.header nav {
+  display:flex;
+  align-items:center;
+  gap:clamp(13px,2vw,29px);
+  font-size:10px;
+  white-space:nowrap
+}
+.header nav a {
+  transition:color .25s
+}
+.header nav a:hover,.header nav .current {
+  color:#e8bf7b
+}
+.nav-cta {
+  border:1px solid #d0b985;
+  padding:9px 14px
+}
+.nav-cta b {
+  padding-left:6px
+}
+.hero-photo,.page-hero .hero-photo {
+  position:absolute;
+  inset:0;
+  background:url('https://cdn.audleytravel.com/1600/1142/60/16004483-exterior-chanoud-garh.jpg') center 49%/cover;
+  animation:hero-arrive 2s cubic-bezier(.2,.7,.2,1) both
+}
+.hero-photo:after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#211d17bd,#281f175c 52%,#2018101c),linear-gradient(0deg,#211d1780,transparent 40%)
+}
+.kicker,.eyebrow {
+  font-size:9px;
+  letter-spacing:.2em;
+  font-weight:600;
+  color:var(--rust);
+  margin:0 0 18px
+}
+.page-title .kicker {
+  color:#e9d5b3
+}
+.page-title h1 {
+  font:500 clamp(55px,8.7vw,108px)/.98 var(--serif);
+  letter-spacing:-.05em;
+  margin:0
+}
+.page-title h1 em {
+  font-weight:400;
+  color:#d8ad6c
+}
+.section {
+  padding:106px 10%
+}
+.contact h2 {
+  font:500 clamp(39px,5vw,62px)/1.1 var(--serif);
+  letter-spacing:-.04em;
+  margin:0 0 19px
+}
+.contact h2 em {
+  color:var(--rust);
+  font-weight:400
+}
+.contact>div>p {
+  font-size:11px;
+  line-height:2;
+  color:var(--muted);
+  max-width:370px
+}
+.link {
+  display:inline-block;
+  border-bottom:1px solid #b7a387;
+  padding-bottom:6px;
+  margin-top:12px;
+  font-size:10px;
+  font-weight:600
+}
+.link span {
+  padding-left:9px
+}
+.link:hover {
+  color:var(--rust)
+}
+.button {
+  display:inline-flex;
+  gap:12px;
+  align-items:center;
+  background:var(--gold);
+  color:#28231c;
+  padding:12px 19px;
+  font-size:10px;
+  letter-spacing:.06em;
+  transition:transform .25s,background .25s
+}
+.button:hover {
+  transform:translateY(-3px);
+  background:#e0bc7d
+}
+.footer {
+  background:#1a1914;
+  color:#eee5d6;
+  padding:38px 7%;
+  display:grid;
+  grid-template-columns:1.2fr 1fr 1fr auto;
+  gap:20px;
+  align-items:center;
+  font-size:9px
+}
+.footer .seal {
+  color:#d4b06e
+}
+.footer>p {
+  line-height:1.8;
+  color:#c1b49e
+}
+.footer>div {
+  display:flex;
+  gap:17px
+}
+.footer a:hover {
+  color:#dbbb80
+}
+.footer>small {
+  font-size:7px;
+  letter-spacing:.14em;
+  color:#b5aa96
+}
+.page-hero {
+  height:570px;
+  position:relative;
+  overflow:hidden;
+  color:white;
+  background:#6e5037
+}
+.page-hero .hero-photo {
+  background-image:url('https://cdn.audleytravel.com/1600/1142/60/16004483-exterior-chanoud-garh.jpg');
+  background-position:center 45%
+}
+.contact-hero .hero-photo {
+  background-image:url('https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=2000&q=85')
+}
+.page-title {
+  position:absolute;
+  z-index:1;
+  left:12%;
+  top:53%;
+  transform:translateY(-32%)
+}
+.page-title h1 {
+  font-size:clamp(55px,8vw,95px)
+}
+.page-index {
+  position:absolute;
+  bottom:20px;
+  right:6%;
+  z-index:1;
+  font-size:7px;
+  letter-spacing:.16em
+}
+.contact {
+  display:grid;
+  grid-template-columns:.85fr 1.15fr;
+  gap:12%;
+  padding-top:90px;
+  padding-bottom:95px
+}
+.contact h2 {
+  font-size:clamp(40px,5vw,58px)
+}
+.contact>div>p:not(.eyebrow) {
+  font-size:11px;
+  color:var(--muted);
+  line-height:2;
+  max-width:340px
+}
+.contact dl {
+  margin-top:24px
+}
+.contact dt {
+  font-size:7px;
+  letter-spacing:.15em;
+  color:var(--rust);
+  margin-top:18px
+}
+.contact dd {
+  margin:2px 0;
+  font:17px var(--serif);
+  line-height:1.6
+}
+.contact dd:last-child {
+  font:10px/1.8 var(--sans);
+  color:var(--muted)
+}
+.contact form {
+  display:flex;
+  flex-direction:column;
+  gap:17px
+}
+.contact label {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  font-size:8px;
+  letter-spacing:.07em;
+  color:var(--muted)
+}
+.contact input,.contact textarea,.contact select {
+  border:0;
+  border-bottom:1px solid #c4b69e;
+  padding:10px 0;
+  background:transparent;
+  color:var(--ink);
+  outline:none;
+  font:12px var(--sans);
+  border-radius:0
+}
+.contact input:focus,.contact textarea:focus,.contact select:focus {
+  border-color:var(--rust)
+}
+.contact textarea {
+  resize:vertical
+}
+.form-row {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px
+}
+.contact form .button {
+  border:0;
+  align-self:flex-start;
+  cursor:pointer
+}
+.contact form>small {
+  font-size:8px;
+  color:var(--muted)
+}
+.map {
+  height:410px;
+  position:relative;
+  overflow:hidden
+}
+.map>img {
+  filter:saturate(.7) brightness(.76)
+}
+.map-card {
+  position:absolute;
+  left:10%;
+  top:50%;
+  transform:translateY(-50%);
+  width:270px;
+  background:var(--cream);
+  padding:24px 28px
+}
+.map-card>span {
+  font:30px var(--serif);
+  color:var(--rust)
+}
+.map-card .eyebrow {
+  font-size:7px;
+  margin:5px 0
+}
+.map-card h3 {
+  font:24px var(--serif);
+  margin:0
+}
+.map-card>p:not(.eyebrow) {
+  font-size:10px;
+  color:var(--muted);
+  line-height:1.7
+}
+.map-card .link {
+  margin-top:0
+}
+@keyframes hero-arrive {
+  from {
+    transform:scale(1.1)
+  }
+  to {
+    transform:scale(1.02)
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important
+  }
+}
+@media(max-width:900px) {
+  .header {
+    padding:0 4%
+  }
+  .header nav {
+    gap:11px;
+    font-size:9px
+  }
+  .section {
+    padding-left:7%;
+    padding-right:7%
+  }
+  .footer {
+    grid-template-columns:1fr 1fr;
+    row-gap:12px
+  }
+}
+@media(max-width:680px) {
+  .header {
+    height:auto;
+    min-height:88px;
+    padding:12px 5%;
+    display:block;
+    background:#28231ed9
+  }
+  .brand {
+    height:34px;
+    font-size:11px
+  }
+  .header nav {
+    margin:10px -1% 0;
+    padding:0 1% 5px;
+    display:flex;
+    gap:19px;
+    overflow-x:auto;
+    scrollbar-width:thin;
+    scrollbar-color:#b38c54 transparent;
+    font-size:9px
+  }
+  .header nav a {
+    flex:0 0 auto;
+    padding:5px 0
+  }
+  .header nav .nav-cta {
+    padding:5px 9px
+  }
+  .hero-photo {
+    background-position:58% center
+  }
+  .section {
+    padding:70px 7%
+  }
+  .footer {
+    padding:30px 7%;
+    grid-template-columns:1fr 1fr;
+    gap:13px
+  }
+  .footer>p {
+    font-size:9px;
+    margin:0
+  }
+  .footer>div {
+    grid-column:1;
+    flex-direction:column;
+    gap:5px
+  }
+  .footer>small {
+    grid-column:2;
+    grid-row:2;
+    font-size:6px
+  }
+  .page-hero {
+    height:470px
+  }
+  .page-title {
+    left:8%;
+    right:4%;
+    top:57%
+  }
+  .page-title h1 {
+    font-size:clamp(52px,12vw,74px)
+  }
+  .page-index {
+    font-size:6px
+  }
+  .contact {
+    grid-template-columns:1fr;
+    gap:32px;
+    padding-top:70px;
+    padding-bottom:65px
+  }
+  .contact h2 {
+    font-size:46px
+  }
+  .form-row {
+    gap:12px
+  }
+  .map {
+    height:360px
+  }
+  .map-card {
+    left:7%;
+    width:250px;
+    padding:20px 23px
+  }
+}
+@media(max-width:360px) {
+  .brand {
+    font-size:10px
+  }
+  .footer {
+    grid-template-columns:1fr
+  }
+  .footer>p,.footer>div,.footer>small {
+    grid-column:1;
+    grid-row:auto
+  }
+  .form-row {
+    grid-template-columns:1fr
+  }
+}
+</style>
+</head>
+<body>
+<header class="header">
+<a class="brand" href="index.html">
+<span class="seal">क</span>
+<span>KESARIYA GARH<small>A LIVING FORT · RAJASTHAN</small>
+</span>
+</a>
+<nav>
+<a href="index.html">The fort</a>
+<a href="suites.html">Suites</a>
+<a href="experiences.html">Things to do</a>
+<a href="dining.html">At the table</a>
+<a class="current" href="contact.html">Find us</a>
+<a class="nav-cta" href="#enquire">Come stay <b>↗</b>
+</a>
+</nav>
+</header>
+<main>
+<section class="page-hero contact-hero">
+<div class="hero-photo">
+</div>
+<div class="shade">
+</div>
+<div class="page-title">
+<p class="kicker">SOMEWHERE IN THE ARAVALLIS</p>
+<h1>The old road<br>
+<em>leads here.</em>
+</h1>
+</div>
+<small class="page-index">05 — FIND THE FORT</small>
+</section>
+<section class="contact section" id="enquire">
+<div>
+<p class="eyebrow">TELL US WHEN YOU'RE COMING</p>
+<h2>We'll put<br>
+<em>the chai on.</em>
+</h2>
+<p>Send a note to our fort hosts. Tell us what brings you, and we’ll help with the stay, the journey and the little things in between.</p>
+<dl>
+<dt>CALL THE FORT</dt>
+<dd>
+<a href="tel:+911234567890">+91 123 456 7890</a>
+</dd>
+<dt>WRITE US A NOTE</dt>
+<dd>
+<a href="mailto:hello@kesariyagarh.in">hello@kesariyagarh.in</a>
+</dd>
+<dt>FIND THE FORT</dt>
+<dd>Aravalli foothills<br>Rajasthan, India · 305022</dd>
+</dl>
+</div>
+<form action="mailto:hello@kesariyagarh.in" method="post" enctype="text/plain">
+<label>Your name<input required name="Name" autocomplete="name" placeholder="What should we call you?">
+</label>
+<label>Email address<input required type="email" name="Email" autocomplete="email" placeholder="you@example.com">
+</label>
+<div class="form-row">
+<label>Arriving<input required type="date" name="Arriving">
+</label>
+<label>Leaving<input required type="date" name="Leaving">
+</label>
+</div>
+<label>Your kind of stay<select name="Stay">
+<option>Tell us a little more</option>
+<option>A slow weekend</option>
+<option>Hills and adventures</option>
+<option>A family celebration</option>
+</select>
+</label>
+<label>A note for our hosts<textarea name="Note" rows="3" placeholder="A question, a wish, a little hello…">
+</textarea>
+</label>
+<button class="button" type="submit">Send your enquiry <span>↗</span>
+</button>
+<small>Opens your email app to send this enquiry.</small>
+</form>
+</section>
+<section class="map">
+<img src="https://cdn.audleytravel.com/1600/1142/60/16004483-exterior-chanoud-garh.jpg" alt="Courtyard and sandstone exterior of a Rajasthan heritage fort">
+<div class="map-card">
+<span>✺</span>
+<p class="eyebrow">THE FORT IS YOURS TO FIND</p>
+<h3>Kesariya Garh</h3>
+<p>Aravalli foothills<br>Rajasthan, India</p>
+<a class="link" href="https://maps.google.com/?q=Rajasthan+India" target="_blank" rel="noreferrer">Open directions <span>↗</span>
+</a>
+</div>
+</section>
+</main>
+<footer class="footer">
+<a class="brand" href="index.html">
+<span class="seal">क</span>
+<span>KESARIYA GARH<small>A LIVING FORT · RAJASTHAN</small>
+</span>
+</a>
+<p>Aravalli foothills<br>Rajasthan, India</p>
+<div>
+<a href="mailto:hello@kesariyagarh.in">Write us a note ↗</a>
+<a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram ↗</a>
+</div>
+<small>© KESARIYA GARH 2026</small>
+</footer>
+</body>
+</html>
